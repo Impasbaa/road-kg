@@ -1,5 +1,5 @@
 {
-  "app": { "name": "JOL", "tagline": "360° Kırgızistan", "demo": "Demo modu" },
+  "app": { "name": "Road", "tagline": "360° Kırgızistan", "demo": "Demo modu" },
   "filters": { "all": "Tümü", "open": "Çevrimiçi keşfet", "locked": "Yerinde açılır" },
   "nav": { "passport": "Pasaport", "places": "Yerler", "language": "Dil" },
   "categories": { "nature": "Doğa", "lake": "Göl", "history": "Tarih", "city": "Şehir", "museum": "Müze", "culture": "Kültür" },

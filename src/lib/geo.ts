@@ -26,7 +26,7 @@ export function codeFromScan(text: string) {
 }
 
 /** Demo mode skips distance checks so the jury can try unlocking from the stage. Turn on with ?demo=1. */
-const DEMO_KEY = 'jol.demo';
+const DEMO_KEY = 'road.demo';
 export function initDemoMode() {
   const p = new URLSearchParams(location.search).get('demo');
   try {

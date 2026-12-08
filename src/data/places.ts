@@ -269,7 +269,7 @@ export const PLACES: Place[] = [
     radiusKm: 0.3,
     region: R.bishkek,
     panoTheme: 'museum',
-    unlockCode: 'JOL-HISTMUS-4821',
+    unlockCode: 'ROAD-HISTMUS-4821',
     name: { en: 'National Historical Museum', ky: 'Улуттук тарых музейи', ru: 'Национальный исторический музей', tr: 'Ulusal Tarih Müzesi' },
     description: {
       en: 'Thousands of years of Kyrgyz history on Ala-Too Square: nomad gold, felt art and the story of the Manas epic.',
@@ -294,7 +294,7 @@ export const PLACES: Place[] = [
     radiusKm: 0.3,
     region: R.osh,
     panoTheme: 'cave',
-    unlockCode: 'JOL-CAVEMUS-7395',
+    unlockCode: 'ROAD-CAVEMUS-7395',
     name: { en: 'Sulaiman-Too Cave Museum', ky: 'Сулайман-Тоо үңкүр музейи', ru: 'Пещерный музей Сулайман-Тоо', tr: 'Süleyman Dağı Mağara Müzesi' },
     description: {
       en: 'A museum built inside a natural cave of the sacred mountain, with archaeological finds from the ancient Fergana Valley.',
@@ -319,7 +319,7 @@ export const PLACES: Place[] = [
     radiusKm: 0.5,
     region: R.issykKul,
     panoTheme: 'museum',
-    unlockCode: 'JOL-PRZMUS-1564',
+    unlockCode: 'ROAD-PRZMUS-1564',
     name: { en: 'Przhevalsky Memorial Museum', ky: 'Пржевальскийдин мемориалдык музейи', ru: 'Мемориальный музей Пржевальского', tr: 'Prjevalski Anıt Müzesi' },
     description: {
       en: 'The memorial and museum of the explorer Nikolai Przhevalsky, with maps and stories of 19th-century Central Asian expeditions.',
@@ -344,7 +344,7 @@ export const PLACES: Place[] = [
     radiusKm: 0.5,
     region: R.issykKul,
     panoTheme: 'museum',
-    unlockCode: 'JOL-RUKHORDO-9037',
+    unlockCode: 'ROAD-RUKHORDO-9037',
     name: { en: 'Rukh Ordo Cultural Centre', ky: 'Рух Ордо маданий борбору', ru: 'Культурный центр Рух Ордо', tr: 'Ruh Ordo Kültür Merkezi' },
     description: {
       en: 'A lakeside cultural centre named after writer Chingiz Aitmatov, with galleries, sculptures and chapels of five world religions.',

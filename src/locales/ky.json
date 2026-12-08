@@ -1,5 +1,5 @@
 {
-  "app": { "name": "JOL", "tagline": "Кыргызстан 360°", "demo": "Демо режим" },
+  "app": { "name": "Road", "tagline": "Кыргызстан 360°", "demo": "Демо режим" },
   "filters": { "all": "Баары", "open": "Онлайн кароо", "locked": "Жеринде ачылат" },
   "nav": { "passport": "Паспорт", "places": "Жерлер", "language": "Тил" },
   "categories": { "nature": "Табият", "lake": "Көл", "history": "Тарых", "city": "Шаар", "museum": "Музей", "culture": "Маданият" },

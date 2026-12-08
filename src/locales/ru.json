@@ -1,5 +1,5 @@
 {
-  "app": { "name": "JOL", "tagline": "Кыргызстан в 360°", "demo": "Демо-режим" },
+  "app": { "name": "Road", "tagline": "Кыргызстан в 360°", "demo": "Демо-режим" },
   "filters": { "all": "Все", "open": "Онлайн", "locked": "Открыть на месте" },
   "nav": { "passport": "Паспорт", "places": "Места", "language": "Язык" },
   "categories": { "nature": "Природа", "lake": "Озеро", "history": "История", "city": "Город", "museum": "Музей", "culture": "Культура" },

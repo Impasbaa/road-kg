@@ -1,6 +1,6 @@
-# JOL · Kyrgyzstan in 360°
+# Road · Kyrgyzstan in 360° (road.kg)
 
-> *Жол* = "yol". Turistler Kırgızistan'ı 3D harita ve 360° panoramalarla online keşfeder.
+> Turistler Kırgızistan'ı 3D harita ve 360° panoramalarla online keşfeder.
 > Bazı yerler (müzeler, kültür merkezleri) **ancak oraya gidilince açılır**: girişteki QR kod okutulur,
 > 360° tur ve "içeriden hikâye" açılır, dijital pasaporta damga basılır.
 
@@ -19,10 +19,17 @@ Faydalı adresler:
 | `/?demo=1` | Demo modu: GPS mesafesi kontrol edilmez (sahnede jüriye göstermek için). `?demo=0` kapatır. |
 | `/#/qr` | Kilitli yerlerin **yazdırılabilir QR kodları**. Telefon kamerasıyla okutunca site açılır ve kilit kalkar. |
 | `/?lang=ky` | Dili zorla (en, ky, ru, tr). |
-| `/?unlock=JOL-HISTMUS-4821` | QR okutmanın yaptığı şey; test için. |
+| `/?unlock=ROAD-HISTMUS-4821` | QR okutmanın yaptığı şey; test için. |
 
 > Telefon kamerası ve GPS yalnızca **HTTPS** üzerinde çalışır. Telefonda denemek için siteyi
 > Vercel/Netlify'a yükleyin (ücretsiz, `dist/` klasörünü sürükleyip bırakmak yeterli).
+
+## Yayına alma: road.kg
+
+1. GitHub deposunu **Vercel**'e bağlayın (Framework: Vite). Her push siteyi otomatik günceller ve `*.vercel.app` adresi verir.
+2. `road.kg` alan adının boşta olup olmadığını bir `.kg` kayıt firmasında kontrol edip satın alın.
+3. Vercel → Project → Settings → Domains → `road.kg` ekleyin ve kayıt firmasında Vercel'in verdiği DNS kayıtlarını girin. HTTPS otomatik gelir.
+4. QR kodlar sitenin o anki adresini kullanır: siteyi road.kg'den açıp `/#/qr` sayfasından **yeniden yazdırın**.
 
 ## Teknoloji yığını
 

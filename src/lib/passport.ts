@@ -15,7 +15,7 @@ export interface PassportState {
   stamps: Record<string, Stamp>;
 }
 
-const KEY = 'jol.passport.v1';
+const KEY = 'road.passport.v1';
 const empty: PassportState = { viewed: [], stamps: {} };
 
 function load(): PassportState {

@@ -1,5 +1,5 @@
 {
-  "app": { "name": "JOL", "tagline": "Kyrgyzstan in 360°", "demo": "Demo mode" },
+  "app": { "name": "Road", "tagline": "Kyrgyzstan in 360°", "demo": "Demo mode" },
   "filters": { "all": "All", "open": "Explore online", "locked": "Unlock on site" },
   "nav": { "passport": "Passport", "places": "Places", "language": "Language" },
   "categories": { "nature": "Nature", "lake": "Lake", "history": "History", "city": "City", "museum": "Museum", "culture": "Culture" },
