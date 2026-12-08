@@ -1,0 +1,66 @@
+{
+  "app": { "name": "JOL", "tagline": "360° Kırgızistan", "demo": "Demo modu" },
+  "filters": { "all": "Tümü", "open": "Çevrimiçi keşfet", "locked": "Yerinde açılır" },
+  "nav": { "passport": "Pasaport", "places": "Yerler", "language": "Dil" },
+  "categories": { "nature": "Doğa", "lake": "Göl", "history": "Tarih", "city": "Şehir", "museum": "Müze", "culture": "Kültür" },
+  "place": {
+    "enter360": "360° görünüme gir",
+    "bestSeason": "En iyi zaman",
+    "region": "Bölge",
+    "lockedTitle": "Yalnızca yerinde açılır",
+    "lockedBody": "Bu yer çevrimiçi gezilemez. Gelip girişteki QR kodu okutun: 360° tur açılır ve pasaportunuza damga basılır.",
+    "unlock": "QR okutarak aç",
+    "checkin": "Buradayım — giriş yap",
+    "stamped": "Damga alındı",
+    "directions": "Yol tarifi",
+    "insider": "İçeriden bir hikâye",
+    "close": "Kapat"
+  },
+  "unlock": {
+    "title": "Kilidi aç veya giriş yap",
+    "scan": "QR okut",
+    "code": "Kod",
+    "gps": "GPS",
+    "scanHint": "Kamerayı girişteki QR koda tutun.",
+    "gpsHint": "Burada olduğunuzu GPS ile doğrulayın.",
+    "codePlaceholder": "Kodu yazın",
+    "submit": "Kontrol et",
+    "check": "Konumumu kontrol et",
+    "wrongCode": "Kod yanlış.",
+    "tooFar": "{{km}} km uzaktasınız. {{radius}} km içine gelin.",
+    "gpsError": "Konumunuz alınamadı.",
+    "locating": "Konumunuz bulunuyor…",
+    "cameraError": "Kamera açılamadı. Kodu elle yazmayı deneyin.",
+    "demoNote": "Demo modu: mesafe kontrol edilmiyor."
+  },
+  "passport": {
+    "title": "Dijital pasaport",
+    "subtitle": "Kırgızistan’da topladığınız damgalar",
+    "stamps": "{{count}} / {{total}} damga",
+    "viewed": "Çevrimiçi keşfedilen yer: {{count}}",
+    "badges": "Rozetler",
+    "empty": "Henüz damga yok. Yolculuğunuz burada başlıyor!",
+    "reset": "Sıfırla",
+    "method_qr": "QR",
+    "method_gps": "GPS",
+    "method_code": "Kod",
+    "method_demo": "Demo"
+  },
+  "badges": {
+    "explorer": { "name": "Kâşif", "desc": "5 yeri çevrimiçi keşfet" },
+    "nomad": { "name": "Göçebe", "desc": "3 damga topla" },
+    "silkroad": { "name": "İpek Yolu", "desc": "Burana, Taş Rabat ve Süleyman Dağı" },
+    "lakes": { "name": "Göl sever", "desc": "Isık-Göl, Son-Göl ve Sarı-Çelek" },
+    "curator": { "name": "Küratör", "desc": "Kilitli 4 yerin hepsini aç" }
+  },
+  "qr": {
+    "title": "Yazdırılabilir QR kodlar",
+    "hint": "Demo için yazdırın. Gerçek uygulamada her mekânın kendi kodu olur ve sunucu doğrular.",
+    "back": "Haritaya dön"
+  },
+  "toast": {
+    "unlocked": "{{name}} açıldı! Pasaportunuza damga eklendi.",
+    "checkedIn": "{{name}}: damga alındı!",
+    "unknownCode": "Bu QR kod tanınmadı."
+  }
+}

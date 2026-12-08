@@ -1,0 +1,66 @@
+{
+  "app": { "name": "JOL", "tagline": "Kyrgyzstan in 360°", "demo": "Demo mode" },
+  "filters": { "all": "All", "open": "Explore online", "locked": "Unlock on site" },
+  "nav": { "passport": "Passport", "places": "Places", "language": "Language" },
+  "categories": { "nature": "Nature", "lake": "Lake", "history": "History", "city": "City", "museum": "Museum", "culture": "Culture" },
+  "place": {
+    "enter360": "Enter 360° view",
+    "bestSeason": "Best time",
+    "region": "Region",
+    "lockedTitle": "Unlocks only on site",
+    "lockedBody": "This place can’t be explored online. Visit in person and scan the QR code at the entrance to open its 360° tour and earn a passport stamp.",
+    "unlock": "Scan QR to unlock",
+    "checkin": "I’m here — check in",
+    "stamped": "Stamp collected",
+    "directions": "Directions",
+    "insider": "Insider story",
+    "close": "Close"
+  },
+  "unlock": {
+    "title": "Unlock or check in",
+    "scan": "Scan QR",
+    "code": "Code",
+    "gps": "GPS",
+    "scanHint": "Point your camera at the QR code at the entrance.",
+    "gpsHint": "Confirm with GPS that you are at this place.",
+    "codePlaceholder": "Type the code",
+    "submit": "Check",
+    "check": "Check my location",
+    "wrongCode": "That code is not right.",
+    "tooFar": "You are {{km}} km away. Come within {{radius}} km.",
+    "gpsError": "We could not get your location.",
+    "locating": "Finding your location…",
+    "cameraError": "The camera could not start. Try typing the code instead.",
+    "demoNote": "Demo mode: distance is not checked."
+  },
+  "passport": {
+    "title": "Digital passport",
+    "subtitle": "Stamps you collected in Kyrgyzstan",
+    "stamps": "{{count}} / {{total}} stamps",
+    "viewed": "{{count}} places explored online",
+    "badges": "Badges",
+    "empty": "No stamps yet. Your journey starts here!",
+    "reset": "Reset",
+    "method_qr": "QR",
+    "method_gps": "GPS",
+    "method_code": "Code",
+    "method_demo": "Demo"
+  },
+  "badges": {
+    "explorer": { "name": "Explorer", "desc": "Explore 5 places online" },
+    "nomad": { "name": "Nomad", "desc": "Collect 3 stamps" },
+    "silkroad": { "name": "Silk Road", "desc": "Burana, Tash Rabat and Sulaiman-Too" },
+    "lakes": { "name": "Lake lover", "desc": "Issyk-Kul, Son-Kul and Sary-Chelek" },
+    "curator": { "name": "Curator", "desc": "Unlock all 4 locked places" }
+  },
+  "qr": {
+    "title": "Printable QR codes",
+    "hint": "Print these for the demo. In a real rollout, each venue gets its own code and the server checks it.",
+    "back": "Back to map"
+  },
+  "toast": {
+    "unlocked": "{{name}} unlocked! A stamp was added to your passport.",
+    "checkedIn": "{{name}}: stamp collected!",
+    "unknownCode": "This QR code is not recognised."
+  }
+}
