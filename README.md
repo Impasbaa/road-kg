@@ -21,14 +21,20 @@ Faydalı adresler:
 | `/?lang=ky` | Dili zorla (en, ky, ru, tr). |
 | `/?unlock=ROAD-HISTMUS-4821` | QR okutmanın yaptığı şey; test için. |
 
-> Telefon kamerası ve GPS yalnızca **HTTPS** üzerinde çalışır. Telefonda denemek için siteyi
-> Vercel/Netlify'a yükleyin (ücretsiz, `dist/` klasörünü sürükleyip bırakmak yeterli).
+> Telefon kamerası ve GPS yalnızca **HTTPS** üzerinde çalışır. Telefonda denemek için yayındaki adresi kullanın.
 
-## Yayına alma: road.kg
+## Yayına alma (ücretsiz): GitHub Pages
 
-1. GitHub deposunu **Vercel**'e bağlayın (Framework: Vite). Her push siteyi otomatik günceller ve `*.vercel.app` adresi verir.
-2. `road.kg` alan adının boşta olup olmadığını bir `.kg` kayıt firmasında kontrol edip satın alın.
-3. Vercel → Project → Settings → Domains → `road.kg` ekleyin ve kayıt firmasında Vercel'in verdiği DNS kayıtlarını girin. HTTPS otomatik gelir.
+Site **https://impasbaa.github.io/road-kg/** adresinde yayınlanır. `main` dalına yapılan her push
+`.github/workflows/deploy.yml` ile siteyi otomatik derleyip günceller (1-2 dakika). Durumu depodaki **Actions** sekmesinden izleyin.
+
+İlk seferlik ayar: depo → **Settings → Pages → Source: "GitHub Actions"**.
+
+### road.kg alan adını bağlamak (alındığında)
+
+1. `road.kg` alan adının boşta olup olmadığını bir `.kg` kayıt firmasında kontrol edip satın alın.
+2. Depo → Settings → Pages → **Custom domain**: `road.kg` yazın; kayıt firmasında GitHub'ın gösterdiği DNS kayıtlarını girin. "Enforce HTTPS" kutusunu işaretleyin.
+3. `deploy.yml` içinde `--base=/road-kg/` satırını `--base=/` yapın (site artık alt klasörde değil, kökte).
 4. QR kodlar sitenin o anki adresini kullanır: siteyi road.kg'den açıp `/#/qr` sayfasından **yeniden yazdırın**.
 
 ## Teknoloji yığını
