@@ -1,9 +1,17 @@
 import { useTranslation } from 'react-i18next';
 import { PLACES, tl } from '../data/places';
+import { tourById } from '../data/tours';
+import { fmtUsd } from '../lib/money';
 import { badgesFor, resetPassport, usePassport } from '../lib/passport';
 import { Icon } from './Icons';
 
-export function Passport({ onClose, onPick }: { onClose: () => void; onPick: (id: string) => void }) {
+interface Props {
+  onClose: () => void;
+  onPick: (id: string) => void;
+  onPickTour: (id: string) => void;
+}
+
+export function Passport({ onClose, onPick, onPickTour }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage ?? 'en';
   const pass = usePassport();
@@ -34,10 +42,11 @@ export function Passport({ onClose, onPick }: { onClose: () => void; onPick: (id
         <div className="stamps">
           {PLACES.map((p) => {
             const s = pass.stamps[p.id];
+            const virtual = !s && pass.virtualPasses.includes(p.id);
             return (
-              <button key={p.id} className={`stamp ${s ? 'is-on' : ''}`} onClick={() => onPick(p.id)} title={tl(p.name, lang)}>
+              <button key={p.id} className={`stamp ${s ? 'is-on' : ''} ${virtual ? 'is-virtual' : ''}`} onClick={() => onPick(p.id)} title={tl(p.name, lang)}>
                 <span className="stamp__ring">
-                  <Icon name={p.access === 'locked' && !s ? 'lock' : p.category} size={22} />
+                  <Icon name={p.access === 'locked' && !s && !virtual ? 'lock' : p.category} size={22} />
                 </span>
                 <span className="stamp__name">{tl(p.name, lang)}</span>
                 {s && (
@@ -45,11 +54,36 @@ export function Passport({ onClose, onPick }: { onClose: () => void; onPick: (id
                     {dateFmt.format(new Date(s.at))} · {t(`passport.method_${s.method}`)}
                   </span>
                 )}
+                {virtual && <span className="stamp__date">{t('passport.seenOnline')}</span>}
               </button>
             );
           })}
         </div>
         {count === 0 && <p className="muted center">{t('passport.empty')}</p>}
+
+        <h4 className="passport__h">{t('passport.trips')}</h4>
+        {pass.bookings.length === 0 ? (
+          <p className="muted">{t('passport.noTrips')}</p>
+        ) : (
+          <div className="trips">
+            {pass.bookings.map((b) => {
+              const tour = tourById(b.tourId);
+              if (!tour) return null;
+              const done = tour.placeIds.filter((id) => pass.stamps[id]).length;
+              return (
+                <button key={b.ref} className="trip" onClick={() => onPickTour(tour.id)}>
+                  <span>
+                    <strong>{tl(tour.name, lang)}</strong>
+                    <small className="muted">
+                      {b.ref} · {fmtUsd(b.paidUsd, lang)}
+                    </small>
+                  </span>
+                  <span className="trip__progress">{t('passport.tripProgress', { done, total: tour.placeIds.length })}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <h4 className="passport__h">{t('passport.badges')}</h4>
         <div className="badges">

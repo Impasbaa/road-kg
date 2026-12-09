@@ -10,13 +10,23 @@ export interface Stamp {
   at: string;
   method: StampMethod;
 }
+export interface Booking {
+  tourId: string;
+  at: string;
+  ref: string;
+  paidUsd: number;
+}
 export interface PassportState {
   viewed: string[];
+  /** Earned only by being there (QR on site or GPS). Unlocks the insider story. */
   stamps: Record<string, Stamp>;
+  /** Paid remote access to a locked place's 360° view. No stamp, no insider story. */
+  virtualPasses: string[];
+  bookings: Booking[];
 }
 
 const KEY = 'road.passport.v1';
-const empty: PassportState = { viewed: [], stamps: {} };
+const empty: PassportState = { viewed: [], stamps: {}, virtualPasses: [], bookings: [] };
 
 function load(): PassportState {
   try {
@@ -59,6 +69,26 @@ export function addStamp(id: string, method: StampMethod) {
   if (state.stamps[id]) return false;
   set({ ...state, stamps: { ...state.stamps, [id]: { at: new Date().toISOString(), method } } });
   return true;
+}
+
+export function addVirtualPass(id: string) {
+  if (!state.virtualPasses.includes(id)) set({ ...state, virtualPasses: [...state.virtualPasses, id] });
+}
+
+export function addBooking(tourId: string, paidUsd: number): Booking {
+  const ref = `RD-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  const booking = { tourId, at: new Date().toISOString(), ref, paidUsd };
+  set({ ...state, bookings: [...state.bookings, booking] });
+  return booking;
+}
+
+/** Can this place's 360° view be opened? Open places always; locked ones after a stamp or a virtual pass. */
+export function canView(s: PassportState, place: { id: string; access: string }) {
+  return place.access === 'open' || Boolean(s.stamps[place.id]) || s.virtualPasses.includes(place.id);
+}
+
+export function isExplorer(s: PassportState) {
+  return s.viewed.length >= 5;
 }
 
 export function resetPassport() {

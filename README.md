@@ -17,9 +17,31 @@ Faydalı adresler:
 | Adres | Ne işe yarar |
 |---|---|
 | `/?demo=1` | Demo modu: GPS mesafesi kontrol edilmez (sahnede jüriye göstermek için). `?demo=0` kapatır. |
-| `/#/qr` | Kilitli yerlerin **yazdırılabilir QR kodları**. Telefon kamerasıyla okutunca site açılır ve kilit kalkar. |
+| `/#/qr` | **Yazdırılabilir QR kodlar**: tanıtım QR'ları (kırmızı) ve mekân QR'ları (siyah). |
 | `/?lang=ky` | Dili zorla (en, ky, ru, tr). |
-| `/?unlock=ROAD-HISTMUS-4821` | QR okutmanın yaptığı şey; test için. |
+| `/?offer=historical-museum` | Tanıtım QR'ının yaptığı şey: "öde ya da gel" seçim ekranı. |
+| `/?unlock=ROAD-HISTMUS-4821` | Mekân QR'ının yaptığı şey: yer açılır ve damga basılır. |
+
+## Oyun ve gelir modeli
+
+Kilitli bir yere (müze, kültür merkezi) iki yoldan ulaşılır:
+
+| | Sanal bilet | Kırgızistan'a gel |
+|---|---|---|
+| Fiyat | **$100** (tek yer) | Tur paketi, **$390'dan başlayan** fiyatlarla |
+| 360° tur | ✓ evden | ✓ gerçeği + turdaki diğer yerler |
+| Pasaport damgası | ✕ | ✓ (girişteki QR ile) |
+| İçeriden hikâye | ✕ | ✓ |
+
+Fiyatlar bilerek böyle: tek bir müzeyi ekrandan görmek pahalı, aynı müzeyi içeren tur ise birkaç katı fiyata
+4-7 yer ve gerçek deneyim sunuyor (*decoy pricing*). Böylece turist ülkeye gelmeye yönlendiriliyor.
+
+- **Tanıtım QR'ı** (`?offer=`): yurtdışındaki afiş, broşür, fuar standı ve sosyal medya için. Okutan kişiye seçim ekranı açılır.
+- **Mekân QR'ı** (`?unlock=`): yerin girişinde. Gelen kişi için ücretsizdir; ödülü damga ve içeriden hikâyedir.
+- **Kâşif indirimi**: 5 yeri online gezen kullanıcı turlarda %10 indirim alır; online keşfi satışa bağlar.
+- Tur verisi `src/data/tours.ts`, fiyat sabitleri aynı dosyanın başında. Fiyatlar örnektir.
+- Ödeme şu an **demo**: kart bilgisi alınmaz, para çekilmez. Gerçek sürümde ödeme sağlayıcısının
+  (ör. Stripe veya yerel bir banka) kendi güvenli sayfasına yönlendirilir; gelir tur operatörlerinden komisyonla gelir.
 
 > Telefon kamerası ve GPS yalnızca **HTTPS** üzerinde çalışır. Telefonda denemek için yayındaki adresi kullanın.
 

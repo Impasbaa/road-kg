@@ -1,20 +1,45 @@
 {
-  "app": { "name": "Road", "tagline": "360° Kırgızistan", "demo": "Demo modu" },
-  "filters": { "all": "Tümü", "open": "Çevrimiçi keşfet", "locked": "Yerinde açılır" },
-  "nav": { "passport": "Pasaport", "places": "Yerler", "language": "Dil" },
-  "categories": { "nature": "Doğa", "lake": "Göl", "history": "Tarih", "city": "Şehir", "museum": "Müze", "culture": "Kültür" },
+  "app": {
+    "name": "Road",
+    "tagline": "360° Kırgızistan",
+    "demo": "Demo modu"
+  },
+  "filters": {
+    "all": "Tümü",
+    "open": "Çevrimiçi keşfet",
+    "locked": "Yerinde açılır"
+  },
+  "nav": {
+    "passport": "Pasaport",
+    "places": "Yerler",
+    "language": "Dil",
+    "tours": "Turlar"
+  },
+  "categories": {
+    "nature": "Doğa",
+    "lake": "Göl",
+    "history": "Tarih",
+    "city": "Şehir",
+    "museum": "Müze",
+    "culture": "Kültür"
+  },
   "place": {
     "enter360": "360° görünüme gir",
     "bestSeason": "En iyi zaman",
     "region": "Bölge",
     "lockedTitle": "Yalnızca yerinde açılır",
-    "lockedBody": "Bu yer çevrimiçi gezilemez. Gelip girişteki QR kodu okutun: 360° tur açılır ve pasaportunuza damga basılır.",
+    "lockedBody": "Bu yer çevrimiçi ücretsiz gezilemez. Evden sanal biletle görün ya da Kırgızistan’a gelin: girişteki QR kodu okutup burayı açın ve pasaportunuza damga alın.",
     "unlock": "QR okutarak aç",
     "checkin": "Buradayım — giriş yap",
     "stamped": "Damga alındı",
     "directions": "Yol tarifi",
     "insider": "İçeriden bir hikâye",
-    "close": "Kapat"
+    "close": "Kapat",
+    "unlockOptions": "Açma seçenekleri",
+    "scanHere": "Buradayım — QR okut",
+    "virtualTag": "Sanal bilet",
+    "virtualNote": "Burayı çevrimiçi görüyorsunuz. Pasaport damgası ve içeriden hikâye için bizzat gelin.",
+    "inTours": "Bu turlarda var"
   },
   "unlock": {
     "title": "Kilidi aç veya giriş yap",
@@ -44,23 +69,94 @@
     "method_qr": "QR",
     "method_gps": "GPS",
     "method_code": "Kod",
-    "method_demo": "Demo"
+    "method_demo": "Demo",
+    "trips": "Gezilerim",
+    "noTrips": "Henüz ayrılmış gezi yok.",
+    "tripProgress": "{{done}} / {{total}} ziyaret edildi",
+    "seenOnline": "Çevrimiçi görüldü"
   },
   "badges": {
-    "explorer": { "name": "Kâşif", "desc": "5 yeri çevrimiçi keşfet" },
-    "nomad": { "name": "Göçebe", "desc": "3 damga topla" },
-    "silkroad": { "name": "İpek Yolu", "desc": "Burana, Taş Rabat ve Süleyman Dağı" },
-    "lakes": { "name": "Göl sever", "desc": "Isık-Göl, Son-Göl ve Sarı-Çelek" },
-    "curator": { "name": "Küratör", "desc": "Kilitli 4 yerin hepsini aç" }
+    "explorer": {
+      "name": "Kâşif",
+      "desc": "5 yeri çevrimiçi keşfet"
+    },
+    "nomad": {
+      "name": "Göçebe",
+      "desc": "3 damga topla"
+    },
+    "silkroad": {
+      "name": "İpek Yolu",
+      "desc": "Burana, Taş Rabat ve Süleyman Dağı"
+    },
+    "lakes": {
+      "name": "Göl sever",
+      "desc": "Isık-Göl, Son-Göl ve Sarı-Çelek"
+    },
+    "curator": {
+      "name": "Küratör",
+      "desc": "Kilitli 4 yerin hepsini aç"
+    }
   },
   "qr": {
     "title": "Yazdırılabilir QR kodlar",
-    "hint": "Demo için yazdırın. Gerçek uygulamada her mekânın kendi kodu olur ve sunucu doğrular.",
-    "back": "Haritaya dön"
+    "hint": "Demo için yazdırın. Gerçek uygulamada her kodu sunucu doğrular.",
+    "back": "Haritaya dön",
+    "promoTitle": "Tanıtım QR kodları (yurtdışı afiş ve reklamlar)",
+    "promoHint": "Okutunca seçim çıkar: yeri çevrimiçi görmek için öde ya da tur alıp gel.",
+    "venueTitle": "Mekân QR kodları (girişte)",
+    "venueHint": "Yerinde okutmak burayı ücretsiz açar ve pasaporta damga ekler."
   },
   "toast": {
     "unlocked": "{{name}} açıldı! Pasaportunuza damga eklendi.",
     "checkedIn": "{{name}}: damga alındı!",
     "unknownCode": "Bu QR kod tanınmadı."
+  },
+  "choice": {
+    "title": "{{name}} nasıl görmek istersiniz?",
+    "virtualTitle": "Sanal bilet",
+    "virtual1": "Evden 360° tur",
+    "virtual2": "Pasaport damgası yok",
+    "virtual3": "İçeriden hikâye yok",
+    "buyPass": "Sanal bilet al",
+    "bestValue": "En avantajlı",
+    "visitTitle": "Kırgızistan’a gelin",
+    "from": "{{price}}’dan başlayan",
+    "visit1": "Gerçeğini görün, üstüne çok daha fazla yer",
+    "visit2": "Pasaport damgaları ve içeriden hikâyeler",
+    "visit3": "Kâşif rozeti: turlarda %{{pct}} indirim",
+    "alreadyHere": "Zaten Kırgızistan’da mısınız? Girişteki QR kodu okutun."
+  },
+  "tours": {
+    "title": "Kırgızistan turları",
+    "subtitle": "Partner tur operatörleri · örnek fiyatlar",
+    "days_one": "{{count}} gün",
+    "days_other": "{{count}} gün",
+    "places_one": "{{count}} yer",
+    "places_other": "{{count}} yer",
+    "museums_one": "{{count}} kilitli yer dahil",
+    "museums_other": "{{count}} kilitli yer dahil",
+    "duration": "Süre",
+    "route": "Rota",
+    "book": "Bu turu ayırt",
+    "booked": "Ayrıldı",
+    "back": "Tüm turlar",
+    "perPerson": "kişi başı"
+  },
+  "checkout": {
+    "title": "Ödeme",
+    "pass": "Sanal bilet: {{name}}",
+    "tour": "Tur: {{name}}",
+    "subtotal": "Ara toplam",
+    "discount": "Kâşif indirimi (−%{{pct}})",
+    "total": "Toplam",
+    "pay": "{{total}} öde",
+    "processing": "İşleniyor…",
+    "demo": "Demo ödeme: gerçek para çekilmez. Canlı sürümde ödeme bir ödeme sağlayıcısına devredilir.",
+    "successPass": "Tamam! 360° tur açıldı.",
+    "successTour": "Geziniz ayrıldı!",
+    "ref": "Rezervasyon kodu: {{ref}}",
+    "successTourHint": "Geldiğinizde her yerdeki QR kodu okutarak orayı açın ve damgalarınızı toplayın.",
+    "close": "Kapat",
+    "hintExplorer": "Turlarda %{{pct}} indirim için {{n}} yer daha çevrimiçi keşfedin."
   }
 }

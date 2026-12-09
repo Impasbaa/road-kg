@@ -1,20 +1,45 @@
 {
-  "app": { "name": "Road", "tagline": "Kyrgyzstan in 360°", "demo": "Demo mode" },
-  "filters": { "all": "All", "open": "Explore online", "locked": "Unlock on site" },
-  "nav": { "passport": "Passport", "places": "Places", "language": "Language" },
-  "categories": { "nature": "Nature", "lake": "Lake", "history": "History", "city": "City", "museum": "Museum", "culture": "Culture" },
+  "app": {
+    "name": "Road",
+    "tagline": "Kyrgyzstan in 360°",
+    "demo": "Demo mode"
+  },
+  "filters": {
+    "all": "All",
+    "open": "Explore online",
+    "locked": "Unlock on site"
+  },
+  "nav": {
+    "passport": "Passport",
+    "places": "Places",
+    "language": "Language",
+    "tours": "Tours"
+  },
+  "categories": {
+    "nature": "Nature",
+    "lake": "Lake",
+    "history": "History",
+    "city": "City",
+    "museum": "Museum",
+    "culture": "Culture"
+  },
   "place": {
     "enter360": "Enter 360° view",
     "bestSeason": "Best time",
     "region": "Region",
     "lockedTitle": "Unlocks only on site",
-    "lockedBody": "This place can’t be explored online. Visit in person and scan the QR code at the entrance to open its 360° tour and earn a passport stamp.",
+    "lockedBody": "This place isn’t free to explore online. See it from home with a virtual pass, or come to Kyrgyzstan: scan the QR code at the entrance to unlock it and earn a passport stamp.",
     "unlock": "Scan QR to unlock",
     "checkin": "I’m here — check in",
     "stamped": "Stamp collected",
     "directions": "Directions",
     "insider": "Insider story",
-    "close": "Close"
+    "close": "Close",
+    "unlockOptions": "Unlock options",
+    "scanHere": "I’m here — scan QR",
+    "virtualTag": "Virtual pass",
+    "virtualNote": "You are seeing this online. Come in person to earn the passport stamp and the insider story.",
+    "inTours": "Included in tours"
   },
   "unlock": {
     "title": "Unlock or check in",
@@ -44,23 +69,94 @@
     "method_qr": "QR",
     "method_gps": "GPS",
     "method_code": "Code",
-    "method_demo": "Demo"
+    "method_demo": "Demo",
+    "trips": "My trips",
+    "noTrips": "No trips booked yet.",
+    "tripProgress": "{{done}} / {{total}} visited",
+    "seenOnline": "Seen online"
   },
   "badges": {
-    "explorer": { "name": "Explorer", "desc": "Explore 5 places online" },
-    "nomad": { "name": "Nomad", "desc": "Collect 3 stamps" },
-    "silkroad": { "name": "Silk Road", "desc": "Burana, Tash Rabat and Sulaiman-Too" },
-    "lakes": { "name": "Lake lover", "desc": "Issyk-Kul, Son-Kul and Sary-Chelek" },
-    "curator": { "name": "Curator", "desc": "Unlock all 4 locked places" }
+    "explorer": {
+      "name": "Explorer",
+      "desc": "Explore 5 places online"
+    },
+    "nomad": {
+      "name": "Nomad",
+      "desc": "Collect 3 stamps"
+    },
+    "silkroad": {
+      "name": "Silk Road",
+      "desc": "Burana, Tash Rabat and Sulaiman-Too"
+    },
+    "lakes": {
+      "name": "Lake lover",
+      "desc": "Issyk-Kul, Son-Kul and Sary-Chelek"
+    },
+    "curator": {
+      "name": "Curator",
+      "desc": "Unlock all 4 locked places"
+    }
   },
   "qr": {
     "title": "Printable QR codes",
-    "hint": "Print these for the demo. In a real rollout, each venue gets its own code and the server checks it.",
-    "back": "Back to map"
+    "hint": "Print these for the demo. In a real rollout the server checks every code.",
+    "back": "Back to map",
+    "promoTitle": "Promo QR codes (posters and ads abroad)",
+    "promoHint": "Scanning shows the choice: pay to see the place online, or book a tour and come.",
+    "venueTitle": "Venue QR codes (at the entrance)",
+    "venueHint": "Scanning on site unlocks the place for free and adds a passport stamp."
   },
   "toast": {
     "unlocked": "{{name}} unlocked! A stamp was added to your passport.",
     "checkedIn": "{{name}}: stamp collected!",
     "unknownCode": "This QR code is not recognised."
+  },
+  "choice": {
+    "title": "How do you want to see {{name}}?",
+    "virtualTitle": "Virtual pass",
+    "virtual1": "360° tour from home",
+    "virtual2": "No passport stamp",
+    "virtual3": "No insider story",
+    "buyPass": "Buy virtual pass",
+    "bestValue": "Best value",
+    "visitTitle": "Come to Kyrgyzstan",
+    "from": "from {{price}}",
+    "visit1": "See it for real, plus many more places",
+    "visit2": "Passport stamps and insider stories",
+    "visit3": "Explorer badge: {{pct}}% off tours",
+    "alreadyHere": "Already in Kyrgyzstan? Scan the QR code at the entrance."
+  },
+  "tours": {
+    "title": "Tours in Kyrgyzstan",
+    "subtitle": "Partner tour operators · example prices",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "museums_one": "{{count}} locked place included",
+    "museums_other": "{{count}} locked places included",
+    "duration": "Duration",
+    "route": "Route",
+    "book": "Book this tour",
+    "booked": "Booked",
+    "back": "All tours",
+    "perPerson": "per person"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "pass": "Virtual pass: {{name}}",
+    "tour": "Tour: {{name}}",
+    "subtotal": "Subtotal",
+    "discount": "Explorer discount (−{{pct}}%)",
+    "total": "Total",
+    "pay": "Pay {{total}}",
+    "processing": "Processing…",
+    "demo": "Demo checkout: no real payment is made. The live version hands off to a payment provider.",
+    "successPass": "Done! The 360° tour is open.",
+    "successTour": "Your trip is booked!",
+    "ref": "Booking reference: {{ref}}",
+    "successTourHint": "When you arrive, scan the QR code at each place to unlock it and collect your stamps.",
+    "close": "Close",
+    "hintExplorer": "Explore {{n}} more places online to get {{pct}}% off tours."
   }
 }
