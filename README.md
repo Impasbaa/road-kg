@@ -93,11 +93,21 @@ src/
 ### Gerçek 360° fotoğraf eklemek
 
 1. 2:1 oranında equirectangular foto çekin (telefonda **Google Street View** uygulaması veya Insta360 / Ricoh Theta).
+   4096×2048 boyutuna küçültün (yaklaşık 1-2 MB), yoksa telefonda yavaş açılır.
 2. `public/panos/burana.jpg` olarak kaydedin.
-3. `places.ts` içinde ilgili yere `panoramaUrl: '/panos/burana.jpg'` ekleyin.
+3. `places.ts` içinde ilgili yere `panoramaUrl: 'panos/burana.jpg'` ekleyin (başında `/` olmadan; GitHub Pages alt klasörü için).
+
+**Şu an gerçek 360° fotoğrafı olan yerler:** Ala-Too Meydanı (gece), Ala-Arça, Jeti-Oguz ve Karakol.
+Hepsi Nikolai Bulykin'in Wikimedia Commons'taki **CC BY-SA 4.0** lisanslı küresel panoramaları; `commons` alanıyla
+doğrudan Wikimedia'dan yükleniyor ve ekranda fotoğrafçı adı gösteriliyor (lisans bunu şart koşuyor, silmeyin).
+**Burana** için açık lisanslı bir 360° fotoğraf bulunamadı. Burana Bişkek'e yaklaşık 80 km uzaklıkta; ekip çekerse en iyisi bu.
 
 Google Earth / Street View görüntülerini kopyalamak **lisans ihlalidir**. Kendi çekimleriniz veya
 açık lisanslı (Wikimedia Commons, Mapillary CC-BY-SA) görseller kullanın ve kaynağı belirtin.
+
+### Yol tarifi
+
+Her yerde iki düğme var: **2GIS** (Kırgızistan şehirlerinde en ayrıntılı harita) ve **Google Maps**.
 
 ### Yeni dil eklemek (ör. Kazakça `kk`)
 

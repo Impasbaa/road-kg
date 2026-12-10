@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { tl, type Place } from '../data/places';
 import { EXPLORER_DISCOUNT, VIRTUAL_PASS_USD, toursWithPlace } from '../data/tours';
 import { fmtUsd } from '../lib/money';
-import { isExplorer, usePassport } from '../lib/passport';
+import { EXPLORER_GOAL, isExplorer, usePassport } from '../lib/passport';
 import { Icon } from './Icons';
 
 interface Props {
@@ -68,7 +68,7 @@ export function UnlockChoice({ place, onClose, onBuyPass, onViewTour, onScanHere
               <li className="yes">{t('choice.visit1')}</li>
               <li className="yes">{t('choice.visit2')}</li>
               <li className={explorer ? 'yes' : 'tip'}>
-                {explorer ? t('choice.visit3', { pct: EXPLORER_DISCOUNT * 100 }) : t('checkout.hintExplorer', { n: 5 - pass.viewed.length, pct: EXPLORER_DISCOUNT * 100 })}
+                {explorer ? t('choice.visit3', { pct: EXPLORER_DISCOUNT * 100 }) : t('checkout.hintExplorer', { n: EXPLORER_GOAL - pass.viewed.length, pct: EXPLORER_DISCOUNT * 100 })}
               </li>
             </ul>
             <div className="offer__tours">

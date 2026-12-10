@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from './i18n';
 import { PLACES, placeByCode, placeById, tl } from './data/places';
-import { tourById } from './data/tours';
-import { addStamp, canView, markViewed, usePassport, type StampMethod } from './lib/passport';
+import { EXPLORER_DISCOUNT, tourById } from './data/tours';
+import { EXPLORER_GOAL, addStamp, canView, isExplorer, markViewed, usePassport, type StampMethod } from './lib/passport';
 import { initDemoMode, isDemoMode } from './lib/geo';
 import { MapView } from './components/MapView';
 import { PlacePanel } from './components/PlacePanel';
@@ -43,6 +43,8 @@ function Explorer() {
   const [tourFocus, setTourFocus] = useState<string | null>(null);
   const [passportOpen, setPassportOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  /** Explorer badge just earned; the celebration shows once the 360° view is closed */
+  const [celebrate, setCelebrate] = useState(false);
   const demo = isDemoMode();
 
   const places = useMemo(() => PLACES.filter((p) => filter === 'all' || p.access === filter), [filter]);
@@ -111,7 +113,7 @@ function Explorer() {
 
   const open360 = () => {
     if (!selected) return;
-    markViewed(selected.id);
+    if (markViewed(selected.id)) setCelebrate(true);
     setPanoOpen(true);
   };
 
@@ -121,12 +123,17 @@ function Explorer() {
     if (item?.kind === 'pass') {
       setChoiceOpen(false);
       setSelectedId(item.placeId);
-      markViewed(item.placeId);
+      if (markViewed(item.placeId)) setCelebrate(true);
       setPanoOpen(true);
     }
   };
 
   const stampCount = Object.keys(pass.stamps).length;
+  const explored = Math.min(pass.viewed.length, EXPLORER_GOAL);
+  const explorer = isExplorer(pass);
+  const explorerHint = explorer
+    ? t('progress.doneHint', { pct: EXPLORER_DISCOUNT * 100 })
+    : t('checkout.hintExplorer', { n: EXPLORER_GOAL - explored, pct: EXPLORER_DISCOUNT * 100 });
 
   return (
     <div className="app">
@@ -162,8 +169,25 @@ function Explorer() {
             {t('nav.tours')}
             {pass.bookings.length > 0 && <span className="count">{pass.bookings.length}</span>}
           </button>
-          <button className="btn btn--passport" onClick={() => setPassportOpen(true)}>
-            {t('nav.passport')} <span className="count">{stampCount}</span>
+          <button
+            className={`progress-pill ${explorer ? 'is-done' : ''}`}
+            onClick={() => setPassportOpen(true)}
+            title={explorerHint}
+            aria-label={`${t('badges.explorer.name')} ${explored}/${EXPLORER_GOAL}. ${explorerHint}`}
+          >
+            <span className="progress-pill__label">
+              👁{' '}
+              <span className="progress-pill__long">
+                {explorer ? t('progress.done', { pct: EXPLORER_DISCOUNT * 100 }) : t('progress.label', { n: explored, goal: EXPLORER_GOAL })}
+              </span>
+              <span className="progress-pill__short">{explorer ? `−${EXPLORER_DISCOUNT * 100}%` : `${explored}/${EXPLORER_GOAL}`}</span>
+            </span>
+            <span className="progress-pill__bar" aria-hidden>
+              <i style={{ width: `${(explored / EXPLORER_GOAL) * 100}%` }} />
+            </span>
+          </button>
+          <button className="btn btn--passport" onClick={() => setPassportOpen(true)} title={t('progress.stampsHint')}>
+            ★ <span className="passport-label">{t('nav.passport')}</span> <span className="count">{stampCount}</span>
           </button>
         </div>
       </header>
@@ -181,7 +205,13 @@ function Explorer() {
                 <strong>{tl(p.name, lang)}</strong>
                 <small>{tl(p.region, lang)}</small>
               </span>
-              {s ? <span className="list__star">★</span> : open && p.access === 'locked' ? <span className="list__star">◎</span> : null}
+              {s ? (
+                <span className="list__star" title={t('place.stamped')}>★</span>
+              ) : pass.viewed.includes(p.id) ? (
+                <span className="list__seen" title={t('place.exploredOnline')}>✓</span>
+              ) : open && p.access === 'locked' ? (
+                <span className="list__star">◎</span>
+              ) : null}
             </button>
           );
         })}
@@ -192,6 +222,7 @@ function Explorer() {
           key={selected.id}
           place={selected}
           stamp={pass.stamps[selected.id]}
+          explored={pass.viewed.includes(selected.id)}
           viewable={canView(pass, selected)}
           onClose={() => setSelectedId(null)}
           onOpen360={open360}
@@ -239,6 +270,29 @@ function Explorer() {
             openTours(id);
           }}
         />
+      )}
+      {celebrate && !panoOpen && (
+        <div className="modal" role="dialog" aria-modal="true" onClick={() => setCelebrate(false)}>
+          <div className="modal__card celebrate" onClick={(e) => e.stopPropagation()}>
+            <div className="celebrate__badge" aria-hidden>
+              ★
+            </div>
+            <h3>{t('celebrate.title')}</h3>
+            <p className="muted">{t('celebrate.body', { n: EXPLORER_GOAL, pct: EXPLORER_DISCOUNT * 100 })}</p>
+            <button
+              className="btn btn--primary btn--block"
+              onClick={() => {
+                setCelebrate(false);
+                openTours(null);
+              }}
+            >
+              {t('celebrate.tours')}
+            </button>
+            <button className="btn btn--text" onClick={() => setCelebrate(false)}>
+              {t('celebrate.later')}
+            </button>
+          </div>
+        </div>
       )}
       {toast && (
         <div className="toast" role="status">

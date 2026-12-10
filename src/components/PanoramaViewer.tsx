@@ -7,7 +7,7 @@ import '@photo-sphere-viewer/core/index.css';
 Cache.enabled = false;
 import { useTranslation } from 'react-i18next';
 import { tl, type Place } from '../data/places';
-import { panoramaFor } from '../lib/panorama';
+import { commonsPage, panoramaFor } from '../lib/panorama';
 
 export function PanoramaViewer({ place, onClose }: { place: Place; onClose: () => void }) {
   const { t, i18n } = useTranslation();
@@ -72,7 +72,13 @@ export function PanoramaViewer({ place, onClose }: { place: Place; onClose: () =
           {t('place.close')} ✕
         </button>
       </div>
-      {!place.panoramaUrl && <div className="pano__note">Preview panorama · replace with a real 360° photo</div>}
+      {place.commons ? (
+        <a className="pano__note pano__credit" href={commonsPage(place.commons)} target="_blank" rel="noreferrer">
+          {t('place.photoBy', { author: place.commons.author, license: place.commons.license })} · Wikimedia Commons ↗
+        </a>
+      ) : (
+        !place.panoramaUrl && <div className="pano__note">Preview panorama · replace with a real 360° photo</div>
+      )}
     </div>
   );
 }

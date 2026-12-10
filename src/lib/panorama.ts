@@ -1,7 +1,7 @@
 /**
  * Generates a stylised equirectangular (2:1) panorama on a canvas.
  * It is a placeholder so every place has a 360° view on day one:
- * replace it by setting `panoramaUrl` on a place once the team has a real 360° photo.
+ * replace it by setting `panoramaUrl` (e.g. 'panos/burana.jpg') or `commons` on a place.
  */
 export type PanoTheme = 'lake' | 'mountain' | 'steppe' | 'city' | 'canyon' | 'museum' | 'cave';
 
@@ -239,9 +239,29 @@ function shade(hex: string, amt: number) {
   return `rgb(${rr},${gg},${bb})`;
 }
 
+interface CommonsRef {
+  file: string;
+  hash: string;
+}
+
+/** Commons serves fixed thumbnail widths; 3840 for the viewer, 1280 for previews. CORS is open (*). */
+export function commonsThumb(c: CommonsRef, width: number) {
+  const size = width > 1280 ? 3840 : 1280;
+  const name = encodeURIComponent(c.file);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${c.hash}/${name}/${size}px-${name}`;
+}
+
+export function commonsPage(c: CommonsRef) {
+  return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file)}`;
+}
+
 const cache = new Map<string, string>();
-export function panoramaFor(place: { id: string; panoramaUrl?: string; panoTheme: PanoTheme }, width = 4096) {
-  if (place.panoramaUrl) return place.panoramaUrl;
+export function panoramaFor(place: { id: string; panoramaUrl?: string; commons?: CommonsRef; panoTheme: PanoTheme }, width = 4096) {
+  if (place.panoramaUrl) {
+    // site-relative paths must include the deploy base (/road-kg/ on GitHub Pages)
+    return /^(https?:|data:)/.test(place.panoramaUrl) ? place.panoramaUrl : `${import.meta.env.BASE_URL}${place.panoramaUrl.replace(/^\//, '')}`;
+  }
+  if (place.commons) return commonsThumb(place.commons, width);
   const key = `${place.id}@${width}`;
   let url = cache.get(key);
   if (!url) {

@@ -39,7 +39,10 @@
     "scanHere": "Buradayım — QR okut",
     "virtualTag": "Sanal bilet",
     "virtualNote": "Burayı çevrimiçi görüyorsunuz. Pasaport damgası ve içeriden hikâye için bizzat gelin.",
-    "inTours": "Bu turlarda var"
+    "inTours": "Bu turlarda var",
+    "exploredOnline": "Çevrimiçi keşfedildi",
+    "exploreHint": "Bu yerin çevrimiçi keşfedilmiş sayılması için 360° görünümü açın.",
+    "photoBy": "360° fotoğraf: {{author}} · {{license}}"
   },
   "unlock": {
     "title": "Kilidi aç veya giriş yap",
@@ -158,5 +161,17 @@
     "successTourHint": "Geldiğinizde her yerdeki QR kodu okutarak orayı açın ve damgalarınızı toplayın.",
     "close": "Kapat",
     "hintExplorer": "Turlarda %{{pct}} indirim için {{n}} yer daha çevrimiçi keşfedin."
+  },
+  "progress": {
+    "label": "{{n}}/{{goal}} keşfedildi",
+    "done": "Kâşif −%{{pct}}",
+    "doneHint": "Kâşif rozeti kazanıldı: tüm turlarda %{{pct}} indirim.",
+    "stampsHint": "Damgalar yalnızca yerinde verilir (QR veya GPS)."
+  },
+  "celebrate": {
+    "title": "Artık bir Kâşifsiniz!",
+    "body": "{{n}} yeri çevrimiçi keşfettiniz. Artık tüm turlarda %{{pct}} indirim kazandınız.",
+    "tours": "Turları gör",
+    "later": "Keşfetmeye devam et"
   }
 }

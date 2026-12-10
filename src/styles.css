@@ -276,3 +276,41 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: 
   .offer--best { order: -1; }
   .topbar__right .btn--glass { padding: 8px 12px; }
 }
+
+/* ---------- explorer progress, directions, celebration ---------- */
+.progress-pill { display: flex; flex-direction: column; gap: 4px; padding: 7px 14px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(8px); min-width: 120px; text-align: left; }
+.progress-pill__label { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.progress-pill__bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+.progress-pill__bar i { display: block; height: 100%; background: #7fd3a6; transition: width .6s ease; }
+.progress-pill.is-done { border-color: rgba(63,191,127,.5); background: rgba(63,191,127,.15); }
+.progress-pill.is-done .progress-pill__label { color: #8fe3b4; }
+.tag--explored { background: rgba(63,191,127,.16); color: #8fe3b4; }
+.list__seen { margin-left: auto; color: #7fd3a6; font-weight: 700; }
+.panel__hint { margin: 0; font-size: 13px; color: var(--muted); }
+.directions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.directions .eyebrow { margin-right: 4px; }
+.btn--sm { padding: 7px 12px; font-size: 13px; }
+.btn--2gis { border-color: rgba(31,191,86,.5); color: #7ee2a0; }
+.panel__actions:empty { display: none; }
+.panel__credit { position: absolute; left: 10px; bottom: 8px; font-size: 10px; color: rgba(255,255,255,.75); background: rgba(0,0,0,.45); padding: 2px 8px; border-radius: 6px; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.celebrate { text-align: center; align-items: center; width: min(380px, 100%); }
+.celebrate h3 { font-size: 22px; }
+.celebrate p { margin: 0; }
+.celebrate__badge { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; font-size: 44px; color: #1a1406; background: radial-gradient(circle at 35% 30%, #ffe08a, var(--gold) 60%, #b8862a); box-shadow: 0 0 0 8px rgba(232,180,58,.18), 0 0 60px rgba(232,180,58,.55); animation: badgePop .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes badgePop { from { transform: scale(.2) rotate(-40deg); opacity: 0; } }
+@media (max-width: 900px) {
+  .progress-pill { min-width: 0; padding: 6px 10px 7px; }
+  .progress-pill__label { font-size: 12px; }
+}
+a.pano__credit { pointer-events: auto; text-decoration: none; }
+a.pano__credit:hover { color: #fff; }
+.progress-pill__short { display: none; }
+@media (max-width: 900px) {
+  .progress-pill__long { display: none; }
+  .progress-pill__short { display: inline; }
+  .topbar__right { gap: 6px; }
+}
+@media (max-width: 480px) {
+  .topbar__right { width: 100%; margin-left: 0; justify-content: space-between; }
+  .btn--passport .passport-label { display: none; }
+}

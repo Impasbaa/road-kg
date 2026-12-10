@@ -39,7 +39,10 @@
     "scanHere": "I’m here — scan QR",
     "virtualTag": "Virtual pass",
     "virtualNote": "You are seeing this online. Come in person to earn the passport stamp and the insider story.",
-    "inTours": "Included in tours"
+    "inTours": "Included in tours",
+    "exploredOnline": "Explored online",
+    "exploreHint": "Open the 360° view to count this place as explored online.",
+    "photoBy": "360° photo: {{author}} · {{license}}"
   },
   "unlock": {
     "title": "Unlock or check in",
@@ -158,5 +161,17 @@
     "successTourHint": "When you arrive, scan the QR code at each place to unlock it and collect your stamps.",
     "close": "Close",
     "hintExplorer": "Explore {{n}} more places online to get {{pct}}% off tours."
+  },
+  "progress": {
+    "label": "{{n}}/{{goal}} explored",
+    "done": "Explorer −{{pct}}%",
+    "doneHint": "Explorer badge earned: {{pct}}% off every tour.",
+    "stampsHint": "Stamps are earned only on site (QR or GPS)."
+  },
+  "celebrate": {
+    "title": "You’re an Explorer!",
+    "body": "You explored {{n}} places online. You now get {{pct}}% off every tour.",
+    "tours": "See tours",
+    "later": "Keep exploring"
   }
 }

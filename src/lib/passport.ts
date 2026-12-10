@@ -61,8 +61,13 @@ export function usePassport() {
   );
 }
 
+export const EXPLORER_GOAL = 5;
+
+/** Records an online 360° visit. Returns true when this visit just earned the Explorer badge. */
 export function markViewed(id: string) {
-  if (!state.viewed.includes(id)) set({ ...state, viewed: [...state.viewed, id] });
+  if (state.viewed.includes(id)) return false;
+  set({ ...state, viewed: [...state.viewed, id] });
+  return state.viewed.length === EXPLORER_GOAL;
 }
 
 export function addStamp(id: string, method: StampMethod) {
@@ -88,7 +93,7 @@ export function canView(s: PassportState, place: { id: string; access: string })
 }
 
 export function isExplorer(s: PassportState) {
-  return s.viewed.length >= 5;
+  return s.viewed.length >= EXPLORER_GOAL;
 }
 
 export function resetPassport() {
@@ -106,7 +111,7 @@ const has = (s: PassportState, ids: string[]) => ids.filter((id) => s.stamps[id]
 export function badgesFor(s: PassportState): Badge[] {
   const museums = PLACES.filter((p) => p.access === 'locked').map((p) => p.id);
   const defs: [Badge['id'], number, number][] = [
-    ['explorer', Math.min(s.viewed.length, 5), 5],
+    ['explorer', Math.min(s.viewed.length, EXPLORER_GOAL), EXPLORER_GOAL],
     ['nomad', Math.min(Object.keys(s.stamps).length, 3), 3],
     ['silkroad', has(s, ['burana', 'tash-rabat', 'sulaiman-too']), 3],
     ['lakes', has(s, ['issyk-kul', 'son-kul', 'sary-chelek']), 3],

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { placeById, tl } from '../data/places';
 import { EXPLORER_DISCOUNT, VIRTUAL_PASS_USD, tourById } from '../data/tours';
 import { fmtUsd } from '../lib/money';
-import { addBooking, addVirtualPass, isExplorer, usePassport, type Booking } from '../lib/passport';
+import { EXPLORER_GOAL, addBooking, addVirtualPass, isExplorer, usePassport, type Booking } from '../lib/passport';
 
 export type CheckoutItem = { kind: 'pass'; placeId: string } | { kind: 'tour'; tourId: string };
 
@@ -73,7 +73,7 @@ export function Checkout({ item, onClose, onDone }: { item: CheckoutItem; onClos
             </dl>
 
             {item.kind === 'tour' && !isExplorer(pass) && (
-              <p className="checkout__tip">{t('checkout.hintExplorer', { n: 5 - pass.viewed.length, pct: EXPLORER_DISCOUNT * 100 })}</p>
+              <p className="checkout__tip">{t('checkout.hintExplorer', { n: EXPLORER_GOAL - pass.viewed.length, pct: EXPLORER_DISCOUNT * 100 })}</p>
             )}
 
             <button className="btn btn--primary btn--block" onClick={pay} disabled={stage === 'paying'}>

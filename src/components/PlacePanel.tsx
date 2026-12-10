@@ -8,6 +8,8 @@ import { Icon } from './Icons';
 interface Props {
   place: Place;
   stamp?: Stamp;
+  /** the traveller opened this place's 360° view online */
+  explored: boolean;
   /** true when the 360° view is available (open place, stamp or virtual pass) */
   viewable: boolean;
   onClose: () => void;
@@ -19,18 +21,23 @@ interface Props {
   onViewTour: (tourId: string) => void;
 }
 
-export function PlacePanel({ place, stamp, viewable, onClose, onOpen360, onUnlockOptions, onCheckIn, onViewTour }: Props) {
+export function PlacePanel({ place, stamp, explored, viewable, onClose, onOpen360, onUnlockOptions, onCheckIn, onViewTour }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage ?? 'en';
   const locked = place.access === 'locked';
   const virtualOnly = locked && viewable && !stamp;
   const tours = toursWithPlace(place.id);
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+  // 2GIS covers Kyrgyz cities in detail (popular locally); Google Maps as the familiar fallback for foreigners
+  const twoGis = `https://2gis.kg/directions/points/%7C${place.lng}%2C${place.lat}`;
+  const google = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
   return (
     <aside className="panel" aria-label={tl(place.name, lang)}>
       <div className={`panel__hero ${viewable ? '' : 'panel__hero--locked'}`}>
         <img src={panoramaFor(place, 1024)} alt="" />
+        {place.commons && viewable && (
+          <span className="panel__credit">{t('place.photoBy', { author: place.commons.author, license: place.commons.license })}</span>
+        )}
         {viewable ? (
           <button className="panel__play" onClick={onOpen360}>
             <span className="panel__play360">360°</span>
@@ -55,6 +62,7 @@ export function PlacePanel({ place, stamp, viewable, onClose, onOpen360, onUnloc
           </span>
           {stamp && <span className="tag tag--stamp">★ {t('place.stamped')}</span>}
           {virtualOnly && <span className="tag tag--virtual">◎ {t('place.virtualTag')}</span>}
+          {explored && <span className="tag tag--explored">✓ {t('place.exploredOnline')}</span>}
         </div>
         <h2 className="panel__title">{tl(place.name, lang)}</h2>
         <p className="panel__desc">{tl(place.description, lang)}</p>
@@ -72,6 +80,7 @@ export function PlacePanel({ place, stamp, viewable, onClose, onOpen360, onUnloc
 
         {locked && !viewable && <p className="panel__lockedText">{t('place.lockedBody')}</p>}
         {virtualOnly && <p className="panel__lockedText">{t('place.virtualNote')}</p>}
+        {viewable && !explored && <p className="panel__hint">👁 {t('place.exploreHint')}</p>}
 
         {place.insider && stamp && (
           <div className="insider">
@@ -104,8 +113,15 @@ export function PlacePanel({ place, stamp, viewable, onClose, onOpen360, onUnloc
               {locked ? t('place.scanHere') : t('place.checkin')}
             </button>
           )}
-          <a className="btn btn--ghost" href={directions} target="_blank" rel="noreferrer">
-            {t('place.directions')} ↗
+        </div>
+
+        <div className="directions">
+          <span className="eyebrow">{t('place.directions')}</span>
+          <a className="btn btn--ghost btn--sm btn--2gis" href={twoGis} target="_blank" rel="noreferrer">
+            2GIS ↗
+          </a>
+          <a className="btn btn--ghost btn--sm" href={google} target="_blank" rel="noreferrer">
+            Google Maps ↗
           </a>
         </div>
       </div>

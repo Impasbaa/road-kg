@@ -6,6 +6,18 @@ export type LocalizedText = { en: string } & Partial<Record<Exclude<LangCode, 'e
 
 export type Category = 'nature' | 'lake' | 'history' | 'city' | 'museum' | 'culture';
 
+export interface CommonsPhoto {
+  /** File name on Commons, with underscores, without the "File:" prefix */
+  file: string;
+  /** The two hash folders Commons stores the file under, e.g. 'b/bf' */
+  hash: string;
+  author: string;
+  license: string;
+}
+
+/** CC BY-SA 4.0 spherical panoramas of Kyrgyzstan by Nikolai Bulykin, from Wikimedia Commons. */
+const bulykin = (file: string, hash: string): CommonsPhoto => ({ file, hash, author: 'Nikolai Bulykin', license: 'CC BY-SA 4.0' });
+
 export interface Place {
   id: string;
   /** open = explorable online; locked = 360° tour opens only after visiting in person */
@@ -21,8 +33,10 @@ export interface Place {
   season: LocalizedText;
   /** Extra content revealed only after an on-site unlock */
   insider?: LocalizedText;
-  /** Real equirectangular 360° photo (2:1). Until a team photo exists, a generated panorama is shown. */
+  /** Real equirectangular 360° photo (2:1), e.g. 'panos/burana.jpg' (file in public/panos/). Until one exists, a generated panorama is shown. */
   panoramaUrl?: string;
+  /** Openly licensed 360° photo on Wikimedia Commons (loaded from Wikimedia, credited on screen). */
+  commons?: CommonsPhoto;
   panoTheme: PanoTheme;
   /** Code printed in the on-site QR. Demo only: a real build verifies codes on the server. */
   unlockCode?: string;
@@ -51,6 +65,7 @@ export const PLACES: Place[] = [
     radiusKm: 0.5,
     region: R.bishkek,
     panoTheme: 'city',
+    commons: bulykin('Бишкек,_площадь_Ала-Тоо,_сферопанорама_ночью.jpg', 'b/bf'),
     name: { en: 'Ala-Too Square', ky: 'Ала-Тоо аянты', ru: 'Площадь Ала-Тоо', tr: 'Ala-Too Meydanı' },
     description: {
       en: 'The heart of Bishkek, crowned by the monument to the epic hero Manas. Watch the changing of the honour guard at the national flag.',
@@ -69,6 +84,7 @@ export const PLACES: Place[] = [
     radiusKm: 5,
     region: R.chuy,
     panoTheme: 'mountain',
+    commons: bulykin('Ала-Арча,_сферопанорама.jpg', 'b/ba'),
     name: { en: 'Ala-Archa National Park', ky: 'Ала-Арча улуттук паркы', ru: 'Национальный парк Ала-Арча', tr: 'Ala-Arça Milli Parkı' },
     description: {
       en: 'An alpine gorge about 40 km from Bishkek with juniper forests, waterfalls and glaciers of the Kyrgyz Range.',
@@ -159,6 +175,7 @@ export const PLACES: Place[] = [
     radiusKm: 3,
     region: R.issykKul,
     panoTheme: 'canyon',
+    commons: bulykin('Джети-Огуз,_сферопанорама.jpg', '3/34'),
     name: { en: 'Jeti-Oguz Rocks', ky: 'Жети-Өгүз аскалары', ru: 'Скалы Джеты-Огуз', tr: 'Yedi Öküz Kayaları (Jeti-Oguz)' },
     description: {
       en: 'The “Seven Bulls” red cliffs and the Broken Heart rock, at the mouth of a green valley full of legends.',
@@ -177,6 +194,7 @@ export const PLACES: Place[] = [
     radiusKm: 2,
     region: R.issykKul,
     panoTheme: 'city',
+    commons: bulykin('Каракол,_церковь_Троицы,_сферопанорама.jpg', '6/67'),
     name: { en: 'Karakol Old Town', ky: 'Каракол эски шаары', ru: 'Старый Каракол', tr: 'Karakol Eski Şehir' },
     description: {
       en: 'The wooden Dungan Mosque and Holy Trinity Cathedral, and the gateway to the best trekking valleys of the Tian Shan.',
