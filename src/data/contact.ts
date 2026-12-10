@@ -6,7 +6,7 @@
  *  - email: address
  */
 export const CONTACT = {
-  whatsapp: '',
+  whatsapp: '996770160902',
   instagram: '',
   email: '',
 };

@@ -82,7 +82,10 @@
     "tripProgress": "{{done}} / {{total}} visited",
     "seenOnline": "Seen online",
     "cleanupCode": "Clean-up day code",
-    "cleanupAdd": "Add"
+    "cleanupAdd": "Add",
+    "cleanupTitle": "Clean-up day",
+    "cleanupHint": "If you volunteered at a nature clean-up, type the code the organizer gives you at the end, or scan their QR code with your phone. You earn the Clean Trail badge.",
+    "cleanupDemo": "For the demo, try this code: {{code}}"
   },
   "badges": {
     "explorer": {
@@ -263,7 +266,7 @@
       "recommend": "Good places for this month: {{list}}.",
       "natureLater": "Mountains and lakes are not in season yet; cities and museums are better right now.",
       "askPlace": "Which place do you want to go to? Write its name, for example “How do I get to Ala-Archa?”",
-      "contact": "You can reach the team with the green button at the bottom right: WhatsApp, Instagram or email.",
+      "contact": "You can reach the team with the green button at the bottom right.",
       "contactSoon": "The team’s contact details will be added here soon.",
       "greeting": "Hi! How can I help? Write a place name or a topic like tours, stamps or discounts.",
       "fallback": "I don’t know that one; I only answer from the information on this site. Try a place name (e.g. Issyk-Kul) or a topic: tours, stamps, seasons, discounts."

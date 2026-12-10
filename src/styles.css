@@ -414,3 +414,5 @@ a.pano__credit:hover { color: #fff; }
 .nearby__top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .nearby__card p { margin: 6px 0 4px; font-size: 14px; }
 .tag--featured { background: rgba(232,180,58,.2); color: #f2dca6; font-size: 10px; padding: 2px 7px; text-transform: uppercase; letter-spacing: .06em; }
+.cleanup-hint { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.cleanup-hint--demo { font-style: italic; }

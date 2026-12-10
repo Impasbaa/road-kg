@@ -88,6 +88,31 @@ export function searchKinds(p: Place): StayKind[] {
 
 const QUERY: Record<StayKind, string> = { guesthouse: 'guest house', yurt: 'yurt camp', cafe: 'cafe', hotel: 'hotel' };
 
-/** Real listings with real reviews, around the place on Google Maps */
-export const mapSearchUrl = (p: Place, kind: StayKind) =>
-  `https://www.google.com/maps/search/${encodeURIComponent(QUERY[kind])}/@${p.lat},${p.lng},13z`;
+/**
+ * The town or area each place is in, for map searches. Google Maps (the phone app especially) ignores a
+ * map position in the link and searches around the user instead, so the area has to be in the query itself.
+ */
+const AREA: Record<string, string> = {
+  'ala-too-square': 'Bishkek',
+  'historical-museum': 'Bishkek',
+  'ala-archa': 'Ala Archa National Park',
+  burana: 'Tokmok',
+  'issyk-kul': 'Cholpon-Ata',
+  'cholpon-ata-petroglyphs': 'Cholpon-Ata',
+  'rukh-ordo': 'Cholpon-Ata',
+  skazka: 'Tosor',
+  'jeti-oguz': 'Jeti-Oguz',
+  karakol: 'Karakol',
+  'przhevalsky-museum': 'Karakol',
+  'son-kul': 'Son-Kul lake',
+  'tash-rabat': 'Tash Rabat',
+  'sulaiman-too': 'Osh',
+  'sulaiman-cave-museum': 'Osh',
+  'sary-chelek': 'Sary-Chelek',
+};
+
+/** Real listings with real reviews near the place, on Google Maps (official Maps URLs format, works in the app too) */
+export const mapSearchUrl = (p: Place, kind: StayKind) => {
+  const where = AREA[p.id] ? `${AREA[p.id]}, Kyrgyzstan` : `${p.lat},${p.lng}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${QUERY[kind]} near ${where}`)}`;
+};

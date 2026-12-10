@@ -82,7 +82,10 @@
     "tripProgress": "{{done}} / {{total}} ziyaret edildi",
     "seenOnline": "Çevrimiçi görüldü",
     "cleanupCode": "Temizlik günü kodu",
-    "cleanupAdd": "Ekle"
+    "cleanupAdd": "Ekle",
+    "cleanupTitle": "Temizlik günü",
+    "cleanupHint": "Bir doğa temizliğine gönüllü katıldıysan, sonunda düzenleyicinin verdiği kodu buraya yaz ya da QR kodunu telefonunla okut. Temiz İz rozetini kazanırsın.",
+    "cleanupDemo": "Demo için bu kodu deneyebilirsin: {{code}}"
   },
   "badges": {
     "explorer": {
@@ -263,7 +266,7 @@
       "recommend": "Bu ay için uygun yerler: {{list}}.",
       "natureLater": "Dağların ve göllerin mevsimi henüz gelmedi; şu an şehirler ve müzeler daha iyi.",
       "askPlace": "Hangi yere gitmek istiyorsun? Adını yaz, örneğin “Ala-Arça’ya nasıl gidilir?”",
-      "contact": "Ekibe sağ alttaki yeşil düğmeden WhatsApp, Instagram ya da e-postayla ulaşabilirsin.",
+      "contact": "Ekibe sağ alttaki yeşil düğmeden ulaşabilirsin.",
       "contactSoon": "Ekibin iletişim bilgileri yakında buraya eklenecek.",
       "greeting": "Merhaba! Nasıl yardımcı olabilirim? Bir yer adı ya da tur, damga, indirim gibi bir konu yaz.",
       "fallback": "Bunu bilmiyorum; yalnızca bu sitedeki bilgilerden cevap veriyorum. Bir yer adı (ör. Isık-Göl) ya da tur, damga, mevsim, indirim gibi bir konu dene."

@@ -108,6 +108,9 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
           ))}
         </div>
 
+        <h4 className="passport__h">{t('passport.cleanupTitle')}</h4>
+        <p className="cleanup-hint">{t('passport.cleanupHint')}</p>
+        <p className="cleanup-hint cleanup-hint--demo">{t('passport.cleanupDemo', { code: 'CLEAN-ALAARCHA' })}</p>
         <form
           className="code-form cleanup-form"
           onSubmit={(e) => {
