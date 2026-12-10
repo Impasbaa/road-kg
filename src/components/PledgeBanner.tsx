@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { acceptPledge, usePassport } from '../lib/passport';
 
@@ -20,7 +20,27 @@ export function PledgeBanner() {
     }
   });
 
-  if (pass.pledgedAt || later) return null;
+  const shown = !pass.pledgedAt && !later;
+  const ref = useRef<HTMLElement>(null);
+
+  // While the bar is up, tell the page its height so the round buttons bottom-right sit above it
+  useEffect(() => {
+    const el = ref.current;
+    if (!shown || !el) return;
+    const body = document.body;
+    const sync = () => body.style.setProperty('--pledge-h', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    sync();
+    body.dataset.pledge = 'open';
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      delete body.dataset.pledge;
+      body.style.removeProperty('--pledge-h');
+    };
+  }, [shown]);
+
+  if (!shown) return null;
 
   const hide = () => {
     try {
@@ -32,7 +52,7 @@ export function PledgeBanner() {
   };
 
   return (
-    <section className="pledge-banner" aria-label={t('pledge.title')}>
+    <section ref={ref} className="pledge-banner" aria-label={t('pledge.title')}>
       <strong className="pledge-banner__title">{t('pledge.title')}</strong>
       <p>{t('pledge.body')}</p>
       <p className="muted">{t('pledge.fines')}</p>
