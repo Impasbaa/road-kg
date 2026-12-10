@@ -59,7 +59,12 @@
     "gpsError": "Konumunuz alınamadı.",
     "locating": "Konumunuz bulunuyor…",
     "cameraError": "Kamera açılamadı. Kodu elle yazmayı deneyin.",
-    "demoNote": "Demo modu: mesafe kontrol edilmiyor."
+    "demoNote": "Demo modu: mesafe kontrol edilmiyor.",
+    "pledgeTitle": "Damgadan önce: doğaya söz",
+    "rule1": "Çöpünü yanında geri götür",
+    "rule2": "İşaretli yoldan çıkma",
+    "rule3": "İzinsiz kamp kurma",
+    "pledge": "Bu kurallara uyacağım"
   },
   "passport": {
     "title": "Dijital pasaport",
@@ -76,7 +81,9 @@
     "trips": "Gezilerim",
     "noTrips": "Henüz ayrılmış gezi yok.",
     "tripProgress": "{{done}} / {{total}} ziyaret edildi",
-    "seenOnline": "Çevrimiçi görüldü"
+    "seenOnline": "Çevrimiçi görüldü",
+    "cleanupCode": "Temizlik günü kodu",
+    "cleanupAdd": "Ekle"
   },
   "badges": {
     "explorer": {
@@ -98,6 +105,10 @@
     "curator": {
       "name": "Küratör",
       "desc": "Kilitli 4 yerin hepsini aç"
+    },
+    "cleantrail": {
+      "name": "Temiz İz",
+      "desc": "Bir temizlik gününe katıl, QR kodunu okut"
     }
   },
   "qr": {
@@ -107,12 +118,17 @@
     "promoTitle": "Tanıtım QR kodları (yurtdışı afiş ve reklamlar)",
     "promoHint": "Okutunca seçim çıkar: yeri çevrimiçi görmek için öde ya da tur alıp gel.",
     "venueTitle": "Mekân QR kodları (girişte)",
-    "venueHint": "Yerinde okutmak burayı ücretsiz açar ve pasaporta damga ekler."
+    "venueHint": "Yerinde okutmak burayı ücretsiz açar ve pasaporta damga ekler.",
+    "cleanupTitle": "Temizlik günü QR kodları (düzenleyici gösterir)",
+    "cleanupHint": "Gönüllüler temizliğin sonunda okutur ve Temiz İz rozetini kazanır."
   },
   "toast": {
     "unlocked": "{{name}} açıldı! Pasaportunuza damga eklendi.",
     "checkedIn": "{{name}}: damga alındı!",
-    "unknownCode": "Bu QR kod tanınmadı."
+    "unknownCode": "Bu QR kod tanınmadı.",
+    "cleanup_joined": "Temiz İz rozetini kazandın! Temizliğe katıldığın için teşekkürler.",
+    "cleanup_again": "Bu temizliğe zaten katıldın.",
+    "cleanup_unknown": "Bu temizlik kodu tanınmadı."
   },
   "choice": {
     "title": "{{name}} nasıl görmek istersiniz?",

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from './i18n';
 import { PLACES, placeByCode, placeById, tl } from './data/places';
 import { EXPLORER_DISCOUNT, tourById } from './data/tours';
-import { EXPLORER_GOAL, addStamp, canView, isExplorer, markViewed, usePassport, type StampMethod } from './lib/passport';
+import { EXPLORER_GOAL, addStamp, canView, isExplorer, joinCleanup, markViewed, usePassport, type StampMethod } from './lib/passport';
 import { initDemoMode, isDemoMode } from './lib/geo';
 import { MapView } from './components/MapView';
 import { PlacePanel } from './components/PlacePanel';
@@ -92,20 +92,27 @@ function Explorer() {
   // QR links:
   //  ?unlock=CODE  → venue QR at the entrance: the traveller is there, so the place unlocks with a stamp
   //  ?offer=ID     → promo QR on posters/ads abroad: show the "pay to see it or come to Kyrgyzstan" choice
+  //  ?cleanup=CODE → shown by the organizer at the end of a clean-up day: Clean Trail badge
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const code = params.get('unlock');
     const offer = params.get('offer');
+    const cleanup = params.get('cleanup');
     if (code) {
       const p = placeByCode(code);
       if (p) stamp(p.id, 'qr');
       else showToast(t('toast.unknownCode'));
+    } else if (cleanup) {
+      const result = joinCleanup(cleanup);
+      showToast(t(`toast.cleanup_${result}`));
+      if (result !== 'unknown') setPassportOpen(true);
     } else if (offer && placeById(offer)) {
       setSelectedId(offer);
       setChoiceOpen(true);
     }
     params.delete('unlock');
     params.delete('offer');
+    params.delete('cleanup');
     const qs = params.toString();
     history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
 import { useTranslation } from 'react-i18next';
-import { placeByCode, tl, type Place } from '../data/places';
+import { isOutdoor, placeByCode, tl, type Place } from '../data/places';
 import { codeFromScan, currentPosition, distanceKm, isDemoMode } from '../lib/geo';
 import type { StampMethod } from '../lib/passport';
 
@@ -22,6 +22,9 @@ export function UnlockModal({ place, onClose, onSuccess }: Props) {
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
+  /** Outdoor places: the stamp needs the nature promise first */
+  const outdoor = !locked && isOutdoor(place);
+  const [pledged, setPledged] = useState(!outdoor);
   const demo = isDemoMode();
 
   const tryCode = (raw: string, method: StampMethod) => {
@@ -130,7 +133,21 @@ export function UnlockModal({ place, onClose, onSuccess }: Props) {
         {tab === 'gps' && (
           <>
             <p className="muted">{t('unlock.gpsHint')}</p>
-            <button className="btn btn--primary btn--block" onClick={checkGps} disabled={busy}>
+            {outdoor && (
+              <div className="pledge">
+                <strong>{t('unlock.pledgeTitle')}</strong>
+                <ul>
+                  <li>{t('unlock.rule1')}</li>
+                  <li>{t('unlock.rule2')}</li>
+                  <li>{t('unlock.rule3')}</li>
+                </ul>
+                <label className="pledge__check">
+                  <input type="checkbox" checked={pledged} onChange={(e) => setPledged(e.target.checked)} />
+                  {t('unlock.pledge')}
+                </label>
+              </div>
+            )}
+            <button className="btn btn--primary btn--block" onClick={checkGps} disabled={busy || !pledged}>
               {t('unlock.check')}
             </button>
           </>

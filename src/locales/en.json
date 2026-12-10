@@ -59,7 +59,12 @@
     "gpsError": "We could not get your location.",
     "locating": "Finding your location…",
     "cameraError": "The camera could not start. Try typing the code instead.",
-    "demoNote": "Demo mode: distance is not checked."
+    "demoNote": "Demo mode: distance is not checked.",
+    "pledgeTitle": "Before your stamp: a promise to nature",
+    "rule1": "Take your trash back with you",
+    "rule2": "Stay on marked trails",
+    "rule3": "Don't camp without permission",
+    "pledge": "I will follow these rules"
   },
   "passport": {
     "title": "Digital passport",
@@ -76,7 +81,9 @@
     "trips": "My trips",
     "noTrips": "No trips booked yet.",
     "tripProgress": "{{done}} / {{total}} visited",
-    "seenOnline": "Seen online"
+    "seenOnline": "Seen online",
+    "cleanupCode": "Clean-up day code",
+    "cleanupAdd": "Add"
   },
   "badges": {
     "explorer": {
@@ -98,6 +105,10 @@
     "curator": {
       "name": "Curator",
       "desc": "Unlock all 4 locked places"
+    },
+    "cleantrail": {
+      "name": "Clean Trail",
+      "desc": "Join a clean-up day and scan its QR"
     }
   },
   "qr": {
@@ -107,12 +118,17 @@
     "promoTitle": "Promo QR codes (posters and ads abroad)",
     "promoHint": "Scanning shows the choice: pay to see the place online, or book a tour and come.",
     "venueTitle": "Venue QR codes (at the entrance)",
-    "venueHint": "Scanning on site unlocks the place for free and adds a passport stamp."
+    "venueHint": "Scanning on site unlocks the place for free and adds a passport stamp.",
+    "cleanupTitle": "Clean-up day QR codes (shown by the organizer)",
+    "cleanupHint": "Volunteers scan it at the end of the clean-up to earn the Clean Trail badge."
   },
   "toast": {
     "unlocked": "{{name}} unlocked! A stamp was added to your passport.",
     "checkedIn": "{{name}}: stamp collected!",
-    "unknownCode": "This QR code is not recognised."
+    "unknownCode": "This QR code is not recognised.",
+    "cleanup_joined": "Clean Trail badge earned! Thank you for helping clean up.",
+    "cleanup_again": "You already joined this clean-up.",
+    "cleanup_unknown": "This clean-up code is not recognised."
   },
   "choice": {
     "title": "How do you want to see {{name}}?",

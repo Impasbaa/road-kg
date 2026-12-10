@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { cleanupByCode } from '../data/cleanups';
 import { PLACES } from '../data/places';
 
 /**
@@ -23,10 +24,12 @@ export interface PassportState {
   /** Paid remote access to a locked place's 360° view. No stamp, no insider story. */
   virtualPasses: string[];
   bookings: Booking[];
+  /** Clean-up days joined (event codes). Earns the Clean Trail badge. */
+  cleanups: string[];
 }
 
 const KEY = 'road.passport.v1';
-const empty: PassportState = { viewed: [], stamps: {}, virtualPasses: [], bookings: [] };
+const empty: PassportState = { viewed: [], stamps: {}, virtualPasses: [], bookings: [], cleanups: [] };
 
 function load(): PassportState {
   try {
@@ -87,6 +90,15 @@ export function addBooking(tourId: string, paidUsd: number): Booking {
   return booking;
 }
 
+/** Records a clean-up day from the organizer's code. */
+export function joinCleanup(raw: string): 'joined' | 'again' | 'unknown' {
+  const event = cleanupByCode(raw);
+  if (!event) return 'unknown';
+  if (state.cleanups.includes(event.code)) return 'again';
+  set({ ...state, cleanups: [...state.cleanups, event.code] });
+  return 'joined';
+}
+
 /** Can this place's 360° view be opened? Open places always; locked ones after a stamp or a virtual pass. */
 export function canView(s: PassportState, place: { id: string; access: string }) {
   return place.access === 'open' || Boolean(s.stamps[place.id]) || s.virtualPasses.includes(place.id);
@@ -101,7 +113,7 @@ export function resetPassport() {
 }
 
 export interface Badge {
-  id: 'explorer' | 'nomad' | 'silkroad' | 'lakes' | 'curator';
+  id: 'explorer' | 'nomad' | 'silkroad' | 'lakes' | 'curator' | 'cleantrail';
   earned: boolean;
   progress: [number, number];
 }
@@ -116,6 +128,7 @@ export function badgesFor(s: PassportState): Badge[] {
     ['silkroad', has(s, ['burana', 'tash-rabat', 'sulaiman-too']), 3],
     ['lakes', has(s, ['issyk-kul', 'son-kul', 'sary-chelek']), 3],
     ['curator', has(s, museums), museums.length],
+    ['cleantrail', Math.min(s.cleanups.length, 1), 1],
   ];
   return defs.map(([id, n, total]) => ({ id, earned: n >= total, progress: [n, total] }));
 }

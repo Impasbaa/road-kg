@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PLACES, tl } from '../data/places';
 import { tourById } from '../data/tours';
 import { fmtUsd } from '../lib/money';
-import { badgesFor, resetPassport, usePassport } from '../lib/passport';
+import { badgesFor, joinCleanup, resetPassport, usePassport } from '../lib/passport';
 import { Icon } from './Icons';
 
 interface Props {
@@ -18,6 +19,8 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
   const count = Object.keys(pass.stamps).length;
   const badges = badgesFor(pass);
   const dateFmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' });
+  const [cleanupCode, setCleanupCode] = useState('');
+  const [cleanupMsg, setCleanupMsg] = useState<string | null>(null);
 
   return (
     <div className="modal" role="dialog" aria-modal="true" onClick={onClose}>
@@ -97,6 +100,28 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
             </div>
           ))}
         </div>
+
+        <form
+          className="code-form cleanup-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const result = joinCleanup(cleanupCode);
+            setCleanupMsg(t(`toast.cleanup_${result}`));
+            if (result !== 'unknown') setCleanupCode('');
+          }}
+        >
+          <input
+            value={cleanupCode}
+            onChange={(e) => setCleanupCode(e.target.value)}
+            placeholder={t('passport.cleanupCode')}
+            aria-label={t('passport.cleanupCode')}
+            autoCapitalize="characters"
+          />
+          <button className="btn" type="submit" disabled={!cleanupCode.trim()}>
+            {t('passport.cleanupAdd')}
+          </button>
+        </form>
+        {cleanupMsg && <p className="modal__msg">{cleanupMsg}</p>}
 
         <button className="btn btn--text" onClick={resetPassport}>
           {t('passport.reset')}

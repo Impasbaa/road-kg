@@ -129,6 +129,12 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: 
 .qr-reader { width: 100%; min-height: 260px; border-radius: 14px; overflow: hidden; background: #000; }
 .qr-reader video { border-radius: 14px; }
 .code-form { display: flex; gap: 8px; }
+.pledge { padding: 12px 14px; border-radius: 12px; background: rgba(63,191,127,.08); border: 1px solid rgba(63,191,127,.3); display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.pledge strong { color: var(--ok); }
+.pledge ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.pledge__check { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.pledge__check input { width: 18px; height: 18px; accent-color: var(--ok); }
+.cleanup-form { margin-top: 10px; }
 .code-form input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.06); text-transform: uppercase; letter-spacing: .06em; }
 
 /* ---------- passport ---------- */
@@ -270,6 +276,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: 
 .qrsheet__section h2 { font-size: 18px; margin-bottom: 4px; }
 .qrsheet__section > p { margin: 0 0 14px; }
 .qrsheet figure.qr--promo { border-color: #9e2b25; }
+.qrsheet figure.qr--cleanup { border-color: #1f6b45; }
 
 @media (max-width: 900px) {
   .choice__grid { grid-template-columns: 1fr; }

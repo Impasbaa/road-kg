@@ -389,3 +389,6 @@ export function tl(text: LocalizedText | undefined, lang: string): string {
   const short = lang.slice(0, 2) as LangCode;
   return text[short] ?? text.en;
 }
+
+/** Outdoor places get the nature promise before their stamp (trash, trails, camping). */
+export const isOutdoor = (p: Place) => p.category === 'nature' || p.category === 'lake' || p.category === 'history';
