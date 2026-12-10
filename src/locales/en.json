@@ -63,8 +63,7 @@
     "pledgeTitle": "Before your stamp: a promise to nature",
     "rule1": "Take your trash back with you",
     "rule2": "Stay on marked trails",
-    "rule3": "Don't camp without permission",
-    "pledge": "I will follow these rules"
+    "rule3": "Don't camp without permission"
   },
   "passport": {
     "title": "Digital passport",
@@ -189,5 +188,125 @@
     "body": "You explored {{n}} places online. You now get {{pct}}% off every tour.",
     "tours": "See tours",
     "later": "Keep exploring"
+  },
+  "pledge": {
+    "title": "A promise to nature",
+    "body": "Before you visit: take your trash back with you, stay on marked trails and don’t camp without permission.",
+    "fines": "Littering and breaking national park rules can be fined under the laws of Kyrgyzstan.",
+    "agree": "I promise to follow these rules and I accept that breaking them can lead to a fine",
+    "accept": "I agree",
+    "later": "Not now",
+    "done": "You promised to protect nature."
+  },
+  "share": {
+    "title": "Share your passport",
+    "hint": "Turn your passport into a story image. On a phone, share it straight to Instagram or TikTok; on a computer, download it.",
+    "make": "Create story card",
+    "making": "Drawing…",
+    "share": "Share",
+    "download": "Download",
+    "again": "Close",
+    "error": "The image could not be created.",
+    "cardTitle": "My Kyrgyzstan passport",
+    "stampsLabel": "stamps collected on site",
+    "noBadges": "My journey is just starting",
+    "inviteLine": "Use my code {{code}} for {{pct}}% off your first tour",
+    "text": "My Kyrgyzstan passport on Road: {{url}}"
+  },
+  "invite": {
+    "title": "Invite a friend",
+    "hint": "A friend who opens your link gets {{pct}}% extra off their first tour.",
+    "share": "Share link",
+    "copied": "Link copied",
+    "yours": "You came with a friend's invite: {{pct}}% extra off your first tour.",
+    "shareText": "Explore Kyrgyzstan in 3D and 360° on Road. With my link you get {{pct}}% off your first tour.",
+    "discount": "Friend invite (−{{pct}}%)",
+    "toast_ok": "A friend invited you: {{pct}}% extra off your first tour!",
+    "toast_own": "This is your own invite link. Send it to a friend!",
+    "toast_already": "You already have a friend's invite.",
+    "toast_late": "Invite discounts are for the first tour only.",
+    "toast_unknown": "This invite link is not valid."
+  },
+  "campaign": {
+    "active": "Calm-season month: stamps you collect now count twice for the Nomad badge.",
+    "info": "Double stamps in {{months}}: come in the calm season and each stamp counts twice.",
+    "months": "May and October"
+  },
+  "assistant": {
+    "title": "Road assistant",
+    "subtitle": "Answers from the site’s own information",
+    "hello": "Hi! Ask me about places, seasons, tours, stamps or discounts. For example: “When is the best time for Son-Kul?”",
+    "placeholder": "Type a question…",
+    "send": "Send",
+    "chip": {
+      "when": "Where should I go now?",
+      "tours": "What tours are there?",
+      "stamp": "How do I get a stamp?",
+      "locked": "Locked museums",
+      "discount": "Discounts",
+      "rules": "Nature rules"
+    },
+    "a": {
+      "calm": "Tip: {{months}} are the quiet season, and stamps count double (×2).",
+      "placeSeason": "Best time for {{name}}: {{season}}.",
+      "inSeason": "It’s the right season now.",
+      "offSeason": "It’s not the season now, but you can already explore it in 360°.",
+      "directions": "Directions to {{name}} ({{region}}):",
+      "placeTours": "{{name}} is part of: {{list}}.",
+      "placeNoTours": "{{name}} isn’t in a tour package yet; you can go on your own.",
+      "lockedPlace": "It’s a locked museum: open it on site with the QR code or GPS for free, or from home with a {{price}} virtual pass.",
+      "rules": "In nature: take your trash back with you, camp and make fires only where it’s allowed, and don’t feed the animals. Littering can be fined under Kyrgyz law and national park rules. Join a clean-up day to earn the Clean Trail badge.",
+      "locked": "{{count}} museums are locked: {{list}}. Open them on site with the QR code or GPS for free, or from home with a {{price}} virtual pass.",
+      "stamp": "When you get to a place, open its card and tap “I’m here”: if GPS confirms you’re there, a stamp lands in your passport. In museums, scan the QR code at the entrance.",
+      "discount": "Explore {{goal}} places online to earn the Explorer badge and {{explorer}}% off tours. If a friend’s invite link brought you here, your first tour is another {{friend}}% cheaper.",
+      "tours": "There are {{count}} tour packages: {{list}}. The Explorer badge gives {{pct}}% off.",
+      "recommend": "Good places for this month: {{list}}.",
+      "natureLater": "Mountains and lakes are not in season yet; cities and museums are better right now.",
+      "askPlace": "Which place do you want to go to? Write its name, for example “How do I get to Ala-Archa?”",
+      "contact": "You can reach the team with the green button at the bottom right: WhatsApp, Instagram or email.",
+      "contactSoon": "The team’s contact details will be added here soon.",
+      "greeting": "Hi! How can I help? Write a place name or a topic like tours, stamps or discounts.",
+      "fallback": "I don’t know that one; I only answer from the information on this site. Try a place name (e.g. Issyk-Kul) or a topic: tours, stamps, seasons, discounts."
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "hint": "Write to us with questions or tour requests.",
+    "waText": "Hi Road! I have a question:",
+    "email": "Email"
+  },
+  "operators": {
+    "sample": "Sample",
+    "sampleReview": "Sample review",
+    "runBy": "Run by",
+    "reviews_one": "{{count}} review",
+    "reviews_other": "{{count}} reviews",
+    "since": "since {{year}}",
+    "stay": "Where you sleep",
+    "stayNote": "Chosen by the operator and included in the price.",
+    "reviewsTitle": "Reviews",
+    "rule": "On Road only travellers who booked this tour here and collected a stamp on its route can review it.",
+    "verified": "Stamp-verified",
+    "you": "You",
+    "write": "Write your review",
+    "yourStars": "Your rating",
+    "placeholder": "What was good, what could be better?",
+    "submit": "Post review",
+    "gateTitle": "To write a review:",
+    "gateBooked": "Book this tour on Road",
+    "gateStamped": "Collect a stamp at a place on its route",
+    "demoNote": "Demo: the companies and reviews are samples; real operators are added after an agreement."
+  },
+  "nearby": {
+    "title": "Stay & eat nearby",
+    "featured": "Featured",
+    "direct": "Book directly with the hosts on WhatsApp; the money stays with the family.",
+    "hint": "These links open real places and real reviews on the map.",
+    "kind": {
+      "guesthouse": "Guesthouses",
+      "yurt": "Yurt camps",
+      "cafe": "Cafés",
+      "hotel": "Hotels"
+    }
   }
 }

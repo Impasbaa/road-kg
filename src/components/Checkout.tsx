@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { placeById, tl } from '../data/places';
-import { EXPLORER_DISCOUNT, VIRTUAL_PASS_USD, tourById } from '../data/tours';
+import { EXPLORER_DISCOUNT, FRIEND_DISCOUNT, VIRTUAL_PASS_USD, tourById } from '../data/tours';
 import { fmtUsd } from '../lib/money';
-import { EXPLORER_GOAL, addBooking, addVirtualPass, isExplorer, usePassport, type Booking } from '../lib/passport';
+import { EXPLORER_GOAL, addBooking, addVirtualPass, hasFriendDiscount, isExplorer, usePassport, type Booking } from '../lib/passport';
 
 export type CheckoutItem = { kind: 'pass'; placeId: string } | { kind: 'tour'; tourId: string };
 
@@ -22,7 +22,8 @@ export function Checkout({ item, onClose, onDone }: { item: CheckoutItem; onClos
   const tour = item.kind === 'tour' ? tourById(item.tourId) : undefined;
   const subtotal = item.kind === 'pass' ? VIRTUAL_PASS_USD : (tour?.priceUsd ?? 0);
   const discount = item.kind === 'tour' && isExplorer(pass) ? Math.round(subtotal * EXPLORER_DISCOUNT) : 0;
-  const total = subtotal - discount;
+  const friendDiscount = item.kind === 'tour' && hasFriendDiscount(pass) ? Math.round(subtotal * FRIEND_DISCOUNT) : 0;
+  const total = subtotal - discount - friendDiscount;
   const label = place ? t('checkout.pass', { name: tl(place.name, lang) }) : tour ? t('checkout.tour', { name: tl(tour.name, lang) }) : '';
 
   const pay = () => {
@@ -64,6 +65,12 @@ export function Checkout({ item, onClose, onDone }: { item: CheckoutItem; onClos
                 <div className="bill__discount">
                   <dt>{t('checkout.discount', { pct: EXPLORER_DISCOUNT * 100 })}</dt>
                   <dd>−{fmtUsd(discount, lang)}</dd>
+                </div>
+              )}
+              {friendDiscount > 0 && (
+                <div className="bill__discount">
+                  <dt>{t('invite.discount', { pct: FRIEND_DISCOUNT * 100 })}</dt>
+                  <dd>−{fmtUsd(friendDiscount, lang)}</dd>
                 </div>
               )}
               <div className="bill__total">

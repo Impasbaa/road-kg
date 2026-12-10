@@ -63,8 +63,7 @@
     "pledgeTitle": "Damgadan önce: doğaya söz",
     "rule1": "Çöpünü yanında geri götür",
     "rule2": "İşaretli yoldan çıkma",
-    "rule3": "İzinsiz kamp kurma",
-    "pledge": "Bu kurallara uyacağım"
+    "rule3": "İzinsiz kamp kurma"
   },
   "passport": {
     "title": "Dijital pasaport",
@@ -189,5 +188,125 @@
     "body": "{{n}} yeri çevrimiçi keşfettiniz. Artık tüm turlarda %{{pct}} indirim kazandınız.",
     "tours": "Turları gör",
     "later": "Keşfetmeye devam et"
+  },
+  "pledge": {
+    "title": "Doğaya söz",
+    "body": "Gezmeden önce: çöpünü yanında geri götür, işaretli yoldan çıkma, izinsiz kamp kurma.",
+    "fines": "Çöp atmak ve milli park kurallarını çiğnemek, Kırgızistan yasalarına göre para cezasına yol açabilir.",
+    "agree": "Bu kurallara uyacağıma söz veriyorum; çiğnersem para cezası alabileceğimi kabul ediyorum",
+    "accept": "Kabul ediyorum",
+    "later": "Şimdi değil",
+    "done": "Doğayı korumaya söz verdin."
+  },
+  "share": {
+    "title": "Pasaportunu paylaş",
+    "hint": "Pasaportunu hikâye görseline dönüştür. Telefonda doğrudan Instagram ya da TikTok’a paylaş; bilgisayarda indir.",
+    "make": "Hikâye kartı oluştur",
+    "making": "Çiziliyor…",
+    "share": "Paylaş",
+    "download": "İndir",
+    "again": "Kapat",
+    "error": "Görsel oluşturulamadı.",
+    "cardTitle": "Kırgızistan pasaportum",
+    "stampsLabel": "yerinde toplanan damga",
+    "noBadges": "Yolculuğum yeni başlıyor",
+    "inviteLine": "{{code}} koduyla ilk turunda %{{pct}} indirim kazan",
+    "text": "Road’daki Kırgızistan pasaportum: {{url}}"
+  },
+  "invite": {
+    "title": "Arkadaşını davet et",
+    "hint": "Bağlantını açan arkadaşın ilk turunda %{{pct}} ek indirim alır.",
+    "share": "Bağlantıyı paylaş",
+    "copied": "Bağlantı kopyalandı",
+    "yours": "Bir arkadaşının davetiyle geldin: ilk turunda %{{pct}} ek indirim.",
+    "shareText": "Kırgızistan’ı Road’da 3D ve 360° keşfet. Benim bağlantımla ilk turunda %{{pct}} indirim kazanırsın.",
+    "discount": "Arkadaş daveti (−%{{pct}})",
+    "toast_ok": "Bir arkadaşın seni davet etti: ilk turunda %{{pct}} ek indirim!",
+    "toast_own": "Bu senin kendi davet bağlantın. Bir arkadaşına gönder!",
+    "toast_already": "Zaten bir arkadaş davetin var.",
+    "toast_late": "Davet indirimi yalnızca ilk tur için geçerli.",
+    "toast_unknown": "Bu davet bağlantısı geçerli değil."
+  },
+  "campaign": {
+    "active": "Sakin sezon ayı: şimdi topladığın damgalar Göçebe rozetine iki kez sayılır.",
+    "info": "{{months}} aylarında çift damga: sakin sezonda gel, her damgan iki kez sayılsın.",
+    "months": "Mayıs ve Ekim"
+  },
+  "assistant": {
+    "title": "Road asistanı",
+    "subtitle": "Sitedeki bilgilerden cevap verir",
+    "hello": "Merhaba! Yerler, mevsimler, turlar, damgalar ve indirimler hakkında sorabilirsin. Örneğin: “Son-Göl’e ne zaman gidilir?”",
+    "placeholder": "Bir soru yaz…",
+    "send": "Gönder",
+    "chip": {
+      "when": "Şimdi nereye gideyim?",
+      "tours": "Hangi turlar var?",
+      "stamp": "Damga nasıl alınır?",
+      "locked": "Kilitli müzeler",
+      "discount": "İndirimler",
+      "rules": "Doğa kuralları"
+    },
+    "a": {
+      "calm": "İpucu: {{months}} sakin sezon; bu aylarda damgalar ×2 sayılıyor.",
+      "placeSeason": "{{name}} için en iyi zaman: {{season}}.",
+      "inSeason": "Şu an tam mevsimi.",
+      "offSeason": "Şu an mevsimi değil ama 360° görünümle şimdiden gezebilirsin.",
+      "directions": "{{name}} ({{region}}) için yol tarifi:",
+      "placeTours": "{{name}} şu turlarda var: {{list}}.",
+      "placeNoTours": "{{name}} henüz bir tur paketinde yok; kendi başına gidebilirsin.",
+      "lockedPlace": "Burası kilitli bir müze: yerinde QR kod ya da GPS ile ücretsiz, evden {{price}} sanal geçişle açabilirsin.",
+      "rules": "Doğada: çöpünü geri götür, yalnızca izin verilen yerlerde kamp kur ve ateş yak, hayvanları besleme. Çöp atmanın Kırgızistan yasalarına ve milli park kurallarına göre para cezası olabilir. Bir temizlik gününe katılırsan Temiz İz rozetini kazanırsın.",
+      "locked": "{{count}} müze kilitli: {{list}}. Yerinde QR kod ya da GPS ile ücretsiz, evden {{price}} sanal geçişle açabilirsin.",
+      "stamp": "Bir yere vardığında kartını aç ve “Buradayım” düğmesine bas: GPS orada olduğunu doğrularsa pasaportuna damga düşer. Müzelerde girişteki QR kodu okut.",
+      "discount": "{{goal}} yeri çevrimiçi gezersen Kâşif rozetini ve turlarda %{{explorer}} indirimi kazanırsın. Bir arkadaşının davet linkiyle geldiysen ilk turun %{{friend}} daha ucuz.",
+      "tours": "{{count}} tur paketi var: {{list}}. Kâşif rozetiyle %{{pct}} indirim.",
+      "recommend": "Bu ay için uygun yerler: {{list}}.",
+      "natureLater": "Dağların ve göllerin mevsimi henüz gelmedi; şu an şehirler ve müzeler daha iyi.",
+      "askPlace": "Hangi yere gitmek istiyorsun? Adını yaz, örneğin “Ala-Arça’ya nasıl gidilir?”",
+      "contact": "Ekibe sağ alttaki yeşil düğmeden WhatsApp, Instagram ya da e-postayla ulaşabilirsin.",
+      "contactSoon": "Ekibin iletişim bilgileri yakında buraya eklenecek.",
+      "greeting": "Merhaba! Nasıl yardımcı olabilirim? Bir yer adı ya da tur, damga, indirim gibi bir konu yaz.",
+      "fallback": "Bunu bilmiyorum; yalnızca bu sitedeki bilgilerden cevap veriyorum. Bir yer adı (ör. Isık-Göl) ya da tur, damga, mevsim, indirim gibi bir konu dene."
+    }
+  },
+  "contact": {
+    "title": "Bize ulaşın",
+    "hint": "Sorular ve tur talepleri için bize yazın.",
+    "waText": "Merhaba Road! Bir sorum var:",
+    "email": "E-posta"
+  },
+  "operators": {
+    "sample": "Örnek",
+    "sampleReview": "Örnek yorum",
+    "runBy": "Turu düzenleyen",
+    "reviews_one": "{{count}} yorum",
+    "reviews_other": "{{count}} yorum",
+    "since": "{{year}} yılından beri",
+    "stay": "Konaklama",
+    "stayNote": "Konaklamayı tur şirketi seçer, fiyata dahildir.",
+    "reviewsTitle": "Yorumlar",
+    "rule": "Road’da yalnızca bu turu buradan alıp rotasında damga toplayan gezginler yorum yazabilir.",
+    "verified": "Damgalı",
+    "you": "Sen",
+    "write": "Yorumunu yaz",
+    "yourStars": "Puanın",
+    "placeholder": "Neler iyiydi, neler daha iyi olabilirdi?",
+    "submit": "Yorumu gönder",
+    "gateTitle": "Yorum yazmak için:",
+    "gateBooked": "Bu turu Road’dan al",
+    "gateStamped": "Rotadaki bir yerde damga topla",
+    "demoNote": "Demo: şirketler ve yorumlar örnektir; gerçek şirketler anlaşmadan sonra eklenir."
+  },
+  "nearby": {
+    "title": "Yakında kal ve ye",
+    "featured": "Öne çıkan",
+    "direct": "Rezervasyon doğrudan ev sahipleriyle WhatsApp’tan yapılır; para aileye kalır.",
+    "hint": "Bu bağlantılar haritada gerçek işletmeleri ve gerçek yorumları açar.",
+    "kind": {
+      "guesthouse": "Pansiyonlar",
+      "yurt": "Boz ev kampları",
+      "cafe": "Kafeler",
+      "hotel": "Oteller"
+    }
   }
 }

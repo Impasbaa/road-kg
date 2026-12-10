@@ -4,7 +4,9 @@ import { PLACES, tl } from '../data/places';
 import { tourById } from '../data/tours';
 import { fmtUsd } from '../lib/money';
 import { badgesFor, joinCleanup, resetPassport, usePassport } from '../lib/passport';
+import { isDoubleStampTime } from '../lib/campaign';
 import { Icon } from './Icons';
+import { InviteBox, ShareCard } from './ShareCard';
 
 interface Props {
   onClose: () => void;
@@ -21,6 +23,7 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
   const dateFmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' });
   const [cleanupCode, setCleanupCode] = useState('');
   const [cleanupMsg, setCleanupMsg] = useState<string | null>(null);
+  const doubleNow = isDoubleStampTime();
 
   return (
     <div className="modal" role="dialog" aria-modal="true" onClick={onClose}>
@@ -41,6 +44,9 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
           <strong>{t('passport.stamps', { count, total: PLACES.length })}</strong>
           <span className="muted">{t('passport.viewed', { count: pass.viewed.length })}</span>
         </div>
+        <p className={`campaign ${doubleNow ? 'is-on' : ''}`}>
+          <strong>×2</strong> {t(doubleNow ? 'campaign.active' : 'campaign.info', { months: t('campaign.months') })}
+        </p>
 
         <div className="stamps">
           {PLACES.map((p) => {
@@ -55,6 +61,7 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
                 {s && (
                   <span className="stamp__date">
                     {dateFmt.format(new Date(s.at))} · {t(`passport.method_${s.method}`)}
+                    {s.double && ' · ×2'}
                   </span>
                 )}
                 {virtual && <span className="stamp__date">{t('passport.seenOnline')}</span>}
@@ -122,6 +129,12 @@ export function Passport({ onClose, onPick, onPickTour }: Props) {
           </button>
         </form>
         {cleanupMsg && <p className="modal__msg">{cleanupMsg}</p>}
+
+        <h4 className="passport__h">{t('share.title')}</h4>
+        <ShareCard />
+
+        <h4 className="passport__h">{t('invite.title')}</h4>
+        <InviteBox />
 
         <button className="btn btn--text" onClick={resetPassport}>
           {t('passport.reset')}

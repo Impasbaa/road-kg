@@ -4,6 +4,7 @@ import { EXPLORER_DISCOUNT, TOURS, tourById } from '../data/tours';
 import { fmtUsd } from '../lib/money';
 import { isExplorer, usePassport } from '../lib/passport';
 import { Icon } from './Icons';
+import { OperatorBlock, OperatorLine } from './Reviews';
 
 interface Props {
   focusId: string | null;
@@ -33,6 +34,7 @@ export function ToursPanel({ focusId, onFocus, onClose, onBook, onPickPlace }: P
             <div className="eyebrow">{t('nav.tours')}</div>
             <h2 className="panel__title">{t('tours.title')}</h2>
             <p className="muted tours__sub">{t('tours.subtitle')}</p>
+            <p className="tours__demo">{t('operators.demoNote')}</p>
           </div>
         )}
         <button className="icon-btn" onClick={onClose} aria-label={t('place.close')}>
@@ -53,6 +55,7 @@ export function ToursPanel({ focusId, onFocus, onClose, onBook, onPickPlace }: P
                 <small className="muted">
                   {t('tours.days', { count: x.days })} · {t('tours.places', { count: x.placeIds.length })}
                 </small>
+                <OperatorLine tour={x} />
                 {locked > 0 && (
                   <span className="tag tag--locked">
                     <Icon name="lock" size={12} /> {t('tours.museums', { count: locked })}
@@ -66,6 +69,7 @@ export function ToursPanel({ focusId, onFocus, onClose, onBook, onPickPlace }: P
         {tour && (
           <>
             <h2 className="panel__title">{tl(tour.name, lang)}</h2>
+            <OperatorLine tour={tour} />
             <p className="panel__desc">{tl(tour.summary, lang)}</p>
             <dl className="facts">
               <div>
@@ -120,6 +124,8 @@ export function ToursPanel({ focusId, onFocus, onClose, onBook, onPickPlace }: P
                 </button>
               )}
             </div>
+
+            <OperatorBlock key={tour.id} tour={tour} />
           </>
         )}
       </div>

@@ -392,3 +392,10 @@ export function tl(text: LocalizedText | undefined, lang: string): string {
 
 /** Outdoor places get the nature promise before their stamp (trash, trails, camping). */
 export const isOutdoor = (p: Place) => p.category === 'nature' || p.category === 'lake' || p.category === 'history';
+
+/** Months (0 = January) in each place's best season, for "where should I go now?" */
+export function seasonMonths(p: Place): number[] {
+  if (p.season === SUMMER) return [5, 6, 7, 8];
+  if (p.season === SPRING_AUTUMN) return [4, 5, 6, 7, 8, 9];
+  return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+}

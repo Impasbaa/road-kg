@@ -3,7 +3,7 @@ import { Html5Qrcode } from 'html5-qrcode';
 import { useTranslation } from 'react-i18next';
 import { isOutdoor, placeByCode, tl, type Place } from '../data/places';
 import { codeFromScan, currentPosition, distanceKm, isDemoMode } from '../lib/geo';
-import type { StampMethod } from '../lib/passport';
+import { acceptPledge, usePassport, type StampMethod } from '../lib/passport';
 
 type Tab = 'scan' | 'code' | 'gps';
 
@@ -22,9 +22,11 @@ export function UnlockModal({ place, onClose, onSuccess }: Props) {
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
-  /** Outdoor places: the stamp needs the nature promise first */
+  /** Outdoor places: the stamp needs the nature promise (accepted once, kept in the passport) */
   const outdoor = !locked && isOutdoor(place);
-  const [pledged, setPledged] = useState(!outdoor);
+  const pledged = Boolean(usePassport().pledgedAt);
+  const needsPledge = outdoor && !pledged;
+  const [ticked, setTicked] = useState(false);
   const demo = isDemoMode();
 
   const tryCode = (raw: string, method: StampMethod) => {
@@ -57,6 +59,7 @@ export function UnlockModal({ place, onClose, onSuccess }: Props) {
   }, [tab, t]);
 
   const checkGps = async () => {
+    if (needsPledge) acceptPledge();
     setBusy(true);
     setMsg(t('unlock.locating'));
     try {
@@ -133,7 +136,7 @@ export function UnlockModal({ place, onClose, onSuccess }: Props) {
         {tab === 'gps' && (
           <>
             <p className="muted">{t('unlock.gpsHint')}</p>
-            {outdoor && (
+            {needsPledge && (
               <div className="pledge">
                 <strong>{t('unlock.pledgeTitle')}</strong>
                 <ul>
@@ -141,13 +144,15 @@ export function UnlockModal({ place, onClose, onSuccess }: Props) {
                   <li>{t('unlock.rule2')}</li>
                   <li>{t('unlock.rule3')}</li>
                 </ul>
+                <p className="muted pledge__fines">{t('pledge.fines')}</p>
                 <label className="pledge__check">
-                  <input type="checkbox" checked={pledged} onChange={(e) => setPledged(e.target.checked)} />
-                  {t('unlock.pledge')}
+                  <input type="checkbox" checked={ticked} onChange={(e) => setTicked(e.target.checked)} />
+                  {t('pledge.agree')}
                 </label>
               </div>
             )}
-            <button className="btn btn--primary btn--block" onClick={checkGps} disabled={busy || !pledged}>
+            {outdoor && pledged && <p className="pledge__done">✓ {t('pledge.done')}</p>}
+            <button className="btn btn--primary btn--block" onClick={checkGps} disabled={busy || (needsPledge && !ticked)}>
               {t('unlock.check')}
             </button>
           </>

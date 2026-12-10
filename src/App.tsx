@@ -2,13 +2,15 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from './i18n';
 import { PLACES, placeByCode, placeById, tl } from './data/places';
-import { EXPLORER_DISCOUNT, tourById } from './data/tours';
-import { EXPLORER_GOAL, addStamp, canView, isExplorer, joinCleanup, markViewed, usePassport, type StampMethod } from './lib/passport';
+import { EXPLORER_DISCOUNT, FRIEND_DISCOUNT, tourById } from './data/tours';
+import { EXPLORER_GOAL, acceptInvite, addStamp, canView, isExplorer, joinCleanup, markViewed, usePassport, type StampMethod } from './lib/passport';
 import { initDemoMode, isDemoMode } from './lib/geo';
 import { MapView } from './components/MapView';
 import { PlacePanel } from './components/PlacePanel';
 import { PanoramaViewer } from './components/PanoramaViewer';
 import { UnlockModal } from './components/UnlockModal';
+import { PledgeBanner } from './components/PledgeBanner';
+import { FloatingHelp } from './components/FloatingHelp';
 import { UnlockChoice } from './components/UnlockChoice';
 import { Checkout, type CheckoutItem } from './components/Checkout';
 import { ToursPanel } from './components/ToursPanel';
@@ -93,8 +95,11 @@ function Explorer() {
   //  ?unlock=CODE  → venue QR at the entrance: the traveller is there, so the place unlocks with a stamp
   //  ?offer=ID     → promo QR on posters/ads abroad: show the "pay to see it or come to Kyrgyzstan" choice
   //  ?cleanup=CODE → shown by the organizer at the end of a clean-up day: Clean Trail badge
+  //  ?ref=CODE     → a friend's invite link: extra discount on the first tour
   useEffect(() => {
     const params = new URLSearchParams(location.search);
+    const ref = params.get('ref');
+    const refResult = ref ? acceptInvite(ref) : null;
     const code = params.get('unlock');
     const offer = params.get('offer');
     const cleanup = params.get('cleanup');
@@ -109,10 +114,13 @@ function Explorer() {
     } else if (offer && placeById(offer)) {
       setSelectedId(offer);
       setChoiceOpen(true);
+    } else if (refResult) {
+      showToast(t(`invite.toast_${refResult}`, { pct: FRIEND_DISCOUNT * 100 }));
     }
     params.delete('unlock');
     params.delete('offer');
     params.delete('cleanup');
+    params.delete('ref');
     const qs = params.toString();
     history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -301,6 +309,8 @@ function Explorer() {
           </div>
         </div>
       )}
+      <FloatingHelp shifted={Boolean(selected) || toursOpen} onPickPlace={selectPlace} onOpenTours={openTours} />
+      <PledgeBanner />
       {toast && (
         <div className="toast" role="status">
           {toast}

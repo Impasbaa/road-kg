@@ -8,6 +8,8 @@ import type { LocalizedText } from './places';
 export const VIRTUAL_PASS_USD = 100;
 /** Discount on tours for travellers who earned the Explorer badge (explored 5 places online). */
 export const EXPLORER_DISCOUNT = 0.1;
+/** Extra discount on the first tour for someone who came with a friend's invite link */
+export const FRIEND_DISCOUNT = 0.05;
 
 export interface Tour {
   id: string;
@@ -17,6 +19,10 @@ export interface Tour {
   name: LocalizedText;
   summary: LocalizedText;
   season: LocalizedText;
+  /** The operator selling this package (see data/operators.ts) */
+  operatorId: string;
+  /** Where travellers sleep: the operator picks it, Road shows it */
+  stay: LocalizedText;
 }
 
 export const TOURS: Tour[] = [
@@ -33,6 +39,13 @@ export const TOURS: Tour[] = [
       tr: 'Bişkek ve tarih müzesi, Ala-Arça’da yürüyüş, ardından Son-Göl’de boz ev kampında iki gece.',
     },
     season: { en: 'June – September', ky: 'Июнь – сентябрь', ru: 'Июнь – сентябрь', tr: 'Haziran – Eylül' },
+    operatorId: 'jolchu',
+    stay: {
+      en: 'A hotel in Bishkek, then two nights in a family yurt camp at Son-Kul.',
+      ky: 'Бишкекте мейманкана, андан кийин Соң-Көлдөгү үй-бүлөлүк боз үй лагеринде эки түн.',
+      ru: 'Отель в Бишкеке, затем две ночи в семейном юртовом лагере на Сон-Куле.',
+      tr: 'Bişkek’te otel, ardından Son-Göl’de aile işletmesi bir boz ev kampında iki gece.',
+    },
   },
   {
     id: 'issyk-kul-circle',
@@ -47,6 +60,13 @@ export const TOURS: Tour[] = [
       tr: 'Göl çevresinde: kaya resimleri, Ruh Ordo, Karakol ve Prjevalski müzesi, Jeti-Oguz’un kızıl kayaları ve Masal Kanyonu.',
     },
     season: { en: 'May – October', ky: 'Май – октябрь', ru: 'Май – октябрь', tr: 'Mayıs – Ekim' },
+    operatorId: 'kerege',
+    stay: {
+      en: 'Family guesthouses in Cholpon-Ata, Karakol and Jeti-Oguz.',
+      ky: 'Чолпон-Ата, Каракол жана Жети-Өгүздөгү үй-бүлөлүк конок үйлөрү.',
+      ru: 'Семейные гостевые дома в Чолпон-Ате, Караколе и Джети-Огузе.',
+      tr: 'Çolpon-Ata, Karakol ve Jeti-Oğuz’da aile pansiyonları.',
+    },
   },
   {
     id: 'silk-road',
@@ -61,6 +81,13 @@ export const TOURS: Tour[] = [
       tr: 'Bişkek’ten Oş’a eski kervan yolu boyunca: Burana, Son-Göl, Taş Rabat kervansarayı ve kutsal Süleyman Dağı.',
     },
     season: { en: 'June – September', ky: 'Июнь – сентябрь', ru: 'Июнь – сентябрь', tr: 'Haziran – Eylül' },
+    operatorId: 'jolchu',
+    stay: {
+      en: 'Hotels in Bishkek and Osh, a yurt camp at Son-Kul and a guesthouse near Tash-Rabat.',
+      ky: 'Бишкек менен Оштогу мейманканалар, Соң-Көлдө боз үй лагери жана Таш-Рабаттын жанында конок үй.',
+      ru: 'Отели в Бишкеке и Оше, юртовый лагерь на Сон-Куле и гостевой дом у Таш-Рабата.',
+      tr: 'Bişkek ve Oş’ta otel, Son-Göl’de boz ev kampı ve Taş-Rabat yakınında pansiyon.',
+    },
   },
   {
     id: 'fergana-forests',
@@ -75,8 +102,16 @@ export const TOURS: Tour[] = [
       tr: 'Kadim Oş ve mağara müzesi, ardından güneyin ceviz ormanlarındaki turkuaz Sarı-Çelek Gölü.',
     },
     season: { en: 'May – October', ky: 'Май – октябрь', ru: 'Май – октябрь', tr: 'Mayıs – Ekim' },
+    operatorId: 'burkut',
+    stay: {
+      en: 'A hotel in Osh and village guesthouses by Sary-Chelek.',
+      ky: 'Оштогу мейманкана жана Сары-Челектин жанындагы айыл конок үйлөрү.',
+      ru: 'Отель в Оше и сельские гостевые дома у Сары-Челека.',
+      tr: 'Oş’ta otel ve Sarı-Çelek yakınında köy pansiyonları.',
+    },
   },
 ];
 
 export const tourById = (id: string) => TOURS.find((t) => t.id === id);
+export const toursByOperator = (operatorId: string) => TOURS.filter((t) => t.operatorId === operatorId);
 export const toursWithPlace = (placeId: string) => TOURS.filter((t) => t.placeIds.includes(placeId));

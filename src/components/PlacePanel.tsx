@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { tl, type Place } from '../data/places';
 import { toursWithPlace } from '../data/tours';
+import { mapSearchUrl, partnersFor, searchKinds } from '../data/nearby';
 import { panoramaFor } from '../lib/panorama';
 import type { Stamp } from '../lib/passport';
 import { Icon } from './Icons';
@@ -123,6 +124,29 @@ export function PlacePanel({ place, stamp, explored, viewable, onClose, onOpen36
           <a className="btn btn--ghost btn--sm" href={google} target="_blank" rel="noreferrer">
             Google Maps ↗
           </a>
+        </div>
+
+        <div className="nearby">
+          <div className="eyebrow">{t('nearby.title')}</div>
+          {partnersFor(place.id).map((x) => (
+            <div key={x.kind} className="nearby__card">
+              <div className="nearby__top">
+                <strong>{tl(x.name, lang)}</strong>
+                <span className="tag tag--featured">{t('nearby.featured')}</span>
+                <span className="tag tag--sample">{t('operators.sample')}</span>
+              </div>
+              <p>{tl(x.note, lang)}</p>
+              <small className="muted">{t('nearby.direct')}</small>
+            </div>
+          ))}
+          <div className="chips">
+            {searchKinds(place).map((k) => (
+              <a key={k} className="chip" href={mapSearchUrl(place, k)} target="_blank" rel="noreferrer">
+                {t(`nearby.kind.${k}`)} ↗
+              </a>
+            ))}
+          </div>
+          <small className="muted">{t('nearby.hint')}</small>
         </div>
       </div>
     </aside>

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { cleanupByCode } from '../data/cleanups';
+import { isDoubleStampTime } from './campaign';
 import { PLACES } from '../data/places';
 
 /**
@@ -10,12 +11,22 @@ export type StampMethod = 'qr' | 'gps' | 'code' | 'demo';
 export interface Stamp {
   at: string;
   method: StampMethod;
+  /** Collected in a calm-season month: counts twice for the Nomad badge */
+  double?: boolean;
 }
 export interface Booking {
   tourId: string;
   at: string;
   ref: string;
   paidUsd: number;
+  /** Invite code of the friend who brought this traveller (a server would credit them) */
+  invitedBy?: string;
+}
+/** A traveller's own review of a tour, allowed only after booking it on Road and collecting a stamp on its route */
+export interface Review {
+  stars: number;
+  text: string;
+  at: string;
 }
 export interface PassportState {
   viewed: string[];
@@ -26,19 +37,43 @@ export interface PassportState {
   bookings: Booking[];
   /** Clean-up days joined (event codes). Earns the Clean Trail badge. */
   cleanups: string[];
+  /** When the traveller accepted the nature promise (rules + fines). Needed once before outdoor stamps. */
+  pledgedAt?: string;
+  /** This traveller's own code for inviting friends (?ref=CODE) */
+  inviteCode?: string;
+  /** Code of the friend whose link brought this traveller here */
+  referredBy?: string;
+  /** Stamp-verified tour reviews, by tour id */
+  reviews: Record<string, Review>;
 }
 
 const KEY = 'road.passport.v1';
-const empty: PassportState = { viewed: [], stamps: {}, virtualPasses: [], bookings: [], cleanups: [] };
+const empty: PassportState = { viewed: [], stamps: {}, virtualPasses: [], bookings: [], cleanups: [], reviews: {} };
+
+const INVITE_RE = /^ROAD-[A-Z0-9]{5}$/;
+function newInviteCode() {
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = 'ROAD-';
+  for (let i = 0; i < 5; i++) code += abc[Math.floor(Math.random() * abc.length)];
+  return code;
+}
 
 function load(): PassportState {
+  let s = empty;
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...empty, ...JSON.parse(raw) };
+    if (raw) s = { ...empty, ...JSON.parse(raw) };
   } catch {
     /* private mode or blocked storage: start empty */
   }
-  return empty;
+  if (s.inviteCode) return s;
+  s = { ...s, inviteCode: newInviteCode() };
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    /* ignore */
+  }
+  return s;
 }
 
 let state = load();
@@ -75,7 +110,8 @@ export function markViewed(id: string) {
 
 export function addStamp(id: string, method: StampMethod) {
   if (state.stamps[id]) return false;
-  set({ ...state, stamps: { ...state.stamps, [id]: { at: new Date().toISOString(), method } } });
+  const stamp: Stamp = { at: new Date().toISOString(), method, ...(isDoubleStampTime() ? { double: true } : {}) };
+  set({ ...state, stamps: { ...state.stamps, [id]: stamp } });
   return true;
 }
 
@@ -85,9 +121,30 @@ export function addVirtualPass(id: string) {
 
 export function addBooking(tourId: string, paidUsd: number): Booking {
   const ref = `RD-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-  const booking = { tourId, at: new Date().toISOString(), ref, paidUsd };
+  const first = state.bookings.length === 0;
+  const booking: Booking = { tourId, at: new Date().toISOString(), ref, paidUsd, ...(first && state.referredBy ? { invitedBy: state.referredBy } : {}) };
   set({ ...state, bookings: [...state.bookings, booking] });
   return booking;
+}
+
+/** The nature promise, accepted once like a cookie banner and kept in the passport. */
+/**
+ * Who may review a tour: only travellers who booked it on Road AND were really there
+ * (a stamp at one of its places). A server would check the same before publishing.
+ */
+export function reviewRights(s: PassportState, tour: { id: string; placeIds: string[] }) {
+  const booked = s.bookings.some((b) => b.tourId === tour.id);
+  const stamped = tour.placeIds.some((id) => s.stamps[id]);
+  return { booked, stamped, ok: booked && stamped };
+}
+
+export function addReview(tourId: string, stars: number, text: string) {
+  const review: Review = { stars: Math.max(1, Math.min(5, Math.round(stars))), text: text.trim().slice(0, 500), at: new Date().toISOString() };
+  set({ ...state, reviews: { ...state.reviews, [tourId]: review } });
+}
+
+export function acceptPledge() {
+  if (!state.pledgedAt) set({ ...state, pledgedAt: new Date().toISOString() });
 }
 
 /** Records a clean-up day from the organizer's code. */
@@ -109,8 +166,24 @@ export function isExplorer(s: PassportState) {
 }
 
 export function resetPassport() {
-  set(empty);
+  set({ ...empty, inviteCode: state.inviteCode });
 }
+
+/** A friend's invite link (?ref=CODE). The friend's discount applies to the first tour only. */
+export function acceptInvite(raw: string): 'ok' | 'own' | 'already' | 'late' | 'unknown' {
+  const code = raw.trim().toUpperCase();
+  if (!INVITE_RE.test(code)) return 'unknown';
+  if (code === state.inviteCode) return 'own';
+  if (state.referredBy) return 'already';
+  if (state.bookings.length > 0) return 'late';
+  set({ ...state, referredBy: code });
+  return 'ok';
+}
+
+/** The link a traveller sends to friends */
+export const inviteUrl = (code = '') => `${location.origin}${location.pathname}?ref=${code}`;
+
+export const hasFriendDiscount = (s: PassportState) => Boolean(s.referredBy) && s.bookings.length === 0;
 
 export interface Badge {
   id: 'explorer' | 'nomad' | 'silkroad' | 'lakes' | 'curator' | 'cleantrail';
@@ -118,13 +191,16 @@ export interface Badge {
   progress: [number, number];
 }
 
+/** Stamps count once, calm-season stamps twice */
+export const stampPoints = (s: PassportState) => Object.values(s.stamps).reduce((n, st) => n + (st.double ? 2 : 1), 0);
+
 const has = (s: PassportState, ids: string[]) => ids.filter((id) => s.stamps[id]).length;
 
 export function badgesFor(s: PassportState): Badge[] {
   const museums = PLACES.filter((p) => p.access === 'locked').map((p) => p.id);
   const defs: [Badge['id'], number, number][] = [
     ['explorer', Math.min(s.viewed.length, EXPLORER_GOAL), EXPLORER_GOAL],
-    ['nomad', Math.min(Object.keys(s.stamps).length, 3), 3],
+    ['nomad', Math.min(stampPoints(s), 3), 3],
     ['silkroad', has(s, ['burana', 'tash-rabat', 'sulaiman-too']), 3],
     ['lakes', has(s, ['issyk-kul', 'son-kul', 'sary-chelek']), 3],
     ['curator', has(s, museums), museums.length],
