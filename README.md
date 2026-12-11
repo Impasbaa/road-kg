@@ -1,5 +1,7 @@
 # Road · Kyrgyzstan in 360° (road.kg)
 
+**Dil:** Türkçe · [Кыргызча](README.ky.md)
+
 > Turistler Kırgızistan'ı 3D harita ve 360° panoramalarla online keşfeder.
 > Bazı yerler (müzeler, kültür merkezleri) **ancak oraya gidilince açılır**: girişteki QR kod okutulur,
 > 360° tur ve "içeriden hikâye" açılır, dijital pasaporta damga basılır.
